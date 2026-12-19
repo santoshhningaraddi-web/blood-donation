@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Master Dashboard | LIFE DROP</title>
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js for High-End Interactive Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="admin-master-wrapper">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div>
+                <!-- Brand Header -->
+                <div class="sidebar-header">
+                    <a href="index.html" class="sidebar-brand">
+                        <div class="logo-icon-wrap">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <div class="sidebar-brand-text">
+                            <h3>LIFE <span>DROP</span> <span class="badge-v3">3.0</span></h3>
+                            <span class="sidebar-badge"><i class="fa-solid fa-shield-halved"></i> Master Admin</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="sidebar-menu">
+                    <span class="sidebar-label">Main Navigation</span>
+                    <button type="button" class="sidebar-item active" data-target="section-overview">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Overview & Charts</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-target="section-managers">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Managers Directory</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-target="section-workers">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Field Workers</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-target="section-donors">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                        <span>Donors Database</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-target="section-requests">
+                        <i class="fa-solid fa-truck-medical"></i>
+                        <span>Emergency Requests</span>
+                    </button>
+                    <button type="button" class="sidebar-item" data-target="section-audit">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>System Audit Logs</span>
+                    </button>
+
+                    <span class="sidebar-label" style="margin-top: 15px;">Quick Portals</span>
+                    <a href="manager-dashboard.html" class="sidebar-item">
+                        <i class="fa-solid fa-hospital-user"></i>
+                        <span>Manager Portal</span>
+                    </a>
+                    <a href="worker-dashboard.html" class="sidebar-item">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Worker Portal</span>
+                    </a>
+                    <a href="index.html" class="sidebar-item">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Public Homepage</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Sidebar Footer & Admin Identity -->
+            <div class="sidebar-footer">
+                <div class="admin-profile-pill">
+                    <div class="admin-avatar-small">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div class="admin-pill-details">
+                        <strong id="adminNameDisplay">System Admin</strong>
+                        <span id="adminIdDisplay">LD-ADMIN-001</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm btn-block" id="adminLogoutBtn" style="color: #ef4444; border-color: #334155; background: #1e293b;">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="admin-main-content">
+            
+            <!-- Topbar Header -->
+            <div class="admin-topbar">
+                <div class="admin-topbar-title">
+                    <h1>
+                        <i class="fa-solid fa-shield-halved" style="color: var(--primary);"></i>
+                        <span>Admin Master Control Panel</span>
+                    </h1>
+                    <p>Live operational statistics, manager-worker hierarchy, and blood database oversight</p>
+                </div>
+
+                <div class="admin-topbar-actions">
+                    <select id="adminDateFilter" style="padding: 6px 10px; font-size: 12px; border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-dark);">
+                        <option value="all">📅 All Time Records</option>
+                        <option value="30">📅 Past 30 Days</option>
+                        <option value="90">📅 Past 90 Days</option>
+                    </select>
+
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnExportDonorsCsv" title="Download Donors Database CSV">
+                        <i class="fa-solid fa-file-csv"></i> Export Donors
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnPrintAdminReport" title="Print Executive Analytics Report">
+                        <i class="fa-solid fa-print"></i> Print Report
+                    </button>
+
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnAdminRefresh">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+
+                    <!-- Language Selector -->
+                    <div class="lang-picker-wrap">
+                        <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                        <select class="lang-picker-select" id="langSelect" title="Select Language">
+                            <option value="en">EN</option>
+                            <option value="kn">ಕನ್ನಡ</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="nav-notif-btn" id="navNotifBtn" title="Alerts">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notif-badge" id="navNotifBadge">3</span>
+                    </button>
+
+                    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <button type="button" class="btn btn-primary btn-sm" id="btnOpenCreateManager" style="background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);">
+                        <i class="fa-solid fa-user-tie"></i> + Manager
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnOpenCreateWorker" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+                        <i class="fa-solid fa-user-gear"></i> + Worker
+                    </button>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 SECTION 1: OVERVIEW & ANALYTICS CHARTS
+                 ========================================================= -->
+            <div class="admin-section" id="section-overview">
+
+                <!-- 7 Live Summary Cards Grid -->
+                <div class="summary-grid-6" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                    <div class="summary-card card-donors">
+                        <div class="summary-card-header">
+                            <span class="summary-card-label">Total Donors</span>
+                            <div class="summary-icon-wrap" style="background: #fee2e2; color: #dc2626;"><i class="fa-solid fa-users"></i></div>
+                        </div>
+                        <div class="summary-card-num" id="sumTotalDonors">0</div>
+                    </div>
+
+                    <div class="summary-card card-verified">
+                        <div class="summary-card-header">
+                            <span class="summary-card-label">Verified Donors</span>
+                            <div class="summary-icon-wrap" style="background: #ecfdf5; color: #059669;"><i class="fa-solid fa-user-check"></i></div>
+                        </div>
+                        <div class="summary-card-num" id="sumVerifiedDonors">0</div>
+                    </div>
+
+                    <div class="summary-card card-managers">
+                        <div class="summary-card-header">
+                            <span class="summary-card-label">Total Managers</span>
+                            <div class="summary-icon-wrap" style="background: #f3e8ff; color: #7c3aed;"><i class="fa-solid fa-user-tie"></i></div>
+                        </div>
+                        <div class="summary-card-num" id="sumTotalManagers">0</div>
+                    </div>
+
+                    <div class="summary-card card-workers">
+                        <div class="summary-card-header">
+                            <span class="summary-card-label">Field Workers</span>
+                            <div class="summary-icon-wrap" style="background: #e0f2fe; color: #0284c7;"><i class="fa-solid fa-user-gear"></i></div>
+                        </div>
+                        <div class="summary-card-num" id="sumTotalWorkers">0</div>
+                    </div>
+
+                    <div class="summary-card card-requests">
+                        <div class="summary-card-header">
+                            <span class="summary-card-label">Total Requests</span>
+                            <div class="summary-icon-wrap" style="background: #fef3c7; color: #d97706;"><i class="fa-solid fa-truck-medical"></i></div>
+                        </div>
+                        <div class="summary-card-num" id="sumTotalRequests">0</div>
+                    </div>
+
+                    <div class="summary-card card-pending">
+                        <div class="summary-card-header">
+                            <span class="summary-card-label">Pending Requests</span>
+                            <div class="summary-icon-wrap" style="background: #fee2e2; color: #ef4444;"><i class="fa-solid fa-clock"></i></div>
+                        </div>
+                        <div class="summary-card-num" id="sumPendingRequests">0</div>
+                    </div>
+
+                    <div class="summary-card card-completed">
+                        <div class="summary-card-header">
+                            <span class="summary-card-label">Completed Deliveries</span>
+                            <div class="summary-icon-wrap" style="background: #ecfdf5; color: #10b981;"><i class="fa-solid fa-circle-check"></i></div>
+                        </div>
+                        <div class="summary-card-num" id="sumCompletedRequests">0</div>
+                    </div>
+                </div>
+
+                <!-- Blood Groups Separate Breakdown Grid (All 8 Blood Groups) -->
+                <div class="blood-groups-summary-card">
+                    <div class="blood-groups-summary-header">
+                        <h3><i class="fa-solid fa-droplet" style="color: var(--primary);"></i> Blood Group Donor Capacity (All 8 Blood Types)</h3>
+                        <span style="font-size: 13px; color: var(--text-muted);">Real-time count of active verified donors by blood group</span>
+                    </div>
+
+                    <div class="blood-pills-grid-8" id="bloodGroupsPillsGrid">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+
+                <!-- Interactive Charts Row 1: Donors by Blood Group & Monthly Registration -->
+                <div class="charts-grid-2">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-bar"></i> Donors by Blood Group</h3>
+                            <span style="font-size: 12px; color: var(--text-muted);">Live database counts</span>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="chartBloodGroups"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-line"></i> Monthly Donor Registration Trend</h3>
+                            <span style="font-size: 12px; color: var(--text-muted);">Growth trend (Past months)</span>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="chartMonthlyDonors"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Charts Row 2: Manager-Wise Worker Count & Managers vs Workers -->
+                <div class="charts-grid-2">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-sitemap"></i> Manager-Wise Field Worker Count</h3>
+                            <span style="font-size: 12px; color: var(--text-muted);">Worker distribution per manager</span>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="chartManagerWorkers"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Total Managers vs Field Workers</h3>
+                            <span style="font-size: 12px; color: var(--text-muted);">Staff ratio</span>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="chartStaffRatio"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Charts Row 3: Emergency Requests Status & Monthly Completed -->
+                <div class="charts-grid-2">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-pie-chart"></i> Emergency Blood Requests Status</h3>
+                            <span style="font-size: 12px; color: var(--text-muted);">Pending, Approved, Fulfilled, Rejected</span>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="chartRequestStatus"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3><i class="fa-solid fa-truck-fast"></i> Monthly Completed Blood Requests</h3>
+                            <span style="font-size: 12px; color: var(--text-muted);">Fulfilled emergency deliveries</span>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="chartMonthlyCompleted"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- =========================================================
+                 SECTION 2: MANAGER MANAGEMENT (SEPARATE TABLE)
+                 ========================================================= -->
+            <div class="admin-section" id="section-managers" style="display: none;">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-user-tie" style="color: #7c3aed;"></i>
+                            <span>Hospital Blood Bank Managers Directory</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnOpenCreateManager2" style="background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);">
+                            <i class="fa-solid fa-user-plus"></i> Add New Manager
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="adminManagersTable">
+                            <thead>
+                                <tr>
+                                    <th>Manager ID</th>
+                                    <th>Manager Name</th>
+                                    <th>Email Address</th>
+                                    <th>Phone</th>
+                                    <th>Hospital / Blood Bank</th>
+                                    <th>Workers Reporting</th>
+                                    <th>Account Status</th>
+                                    <th>Admin Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminManagersBody">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 SECTION 3: WORKER MANAGEMENT & RELATIONSHIP (SEPARATE TABLE)
+                 ========================================================= -->
+            <div class="admin-section" id="section-workers" style="display: none;">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-user-gear" style="color: #0284c7;"></i>
+                            <span>Field Worker Accounts & Manager Relationships</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnOpenCreateWorker2" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+                            <i class="fa-solid fa-user-plus"></i> Add New Worker
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="adminWorkersTable">
+                            <thead>
+                                <tr>
+                                    <th>Worker ID</th>
+                                    <th>Worker Name</th>
+                                    <th>Contact Phone</th>
+                                    <th>Assigned Hospital Zone</th>
+                                    <th>Assigned Manager (Relationship)</th>
+                                    <th>Tasks (Done / Assigned)</th>
+                                    <th>Account Status</th>
+                                    <th>Admin Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminWorkersBody">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 SECTION 4: DONOR MANAGEMENT (SEARCH & FILTER BY BLOOD GROUP)
+                 ========================================================= -->
+            <div class="admin-section" id="section-donors" style="display: none;">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-hand-holding-heart" style="color: var(--primary);"></i>
+                            <span>Registered Donors Database</span>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 700; color: var(--primary);">
+                            Total Donors: <span id="donorDatabaseCount">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Search and Blood Group Filters Toolbar -->
+                    <div class="table-toolbar">
+                        <div class="search-input-wrap">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="adminDonorSearchInput" placeholder="Search by name, city, or ID...">
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <label for="adminDonorBloodFilter" style="font-size: 13px; font-weight: 700; color: var(--text-dark);">Filter Blood:</label>
+                            <select id="adminDonorBloodFilter" style="padding: 8px 12px; font-size: 13px; border-radius: 8px; border: 1px solid var(--border-color); outline: none;">
+                                <option value="ALL">All 8 Blood Groups</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="adminDonorsTable">
+                            <thead>
+                                <tr>
+                                    <th>Donor ID</th>
+                                    <th>Donor Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Age</th>
+                                    <th>City / District</th>
+                                    <th>Registration Date</th>
+                                    <th>Status</th>
+                                    <th>Direct Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminDonorsBody">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 SECTION 5: EMERGENCY REQUESTS OVERSIGHT
+                 ========================================================= -->
+            <div class="admin-section" id="section-requests" style="display: none;">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-truck-medical" style="color: #ef4444;"></i>
+                            <span>Emergency Blood Broadcasts Oversight</span>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="adminRequestsTable">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Patient Name</th>
+                                    <th>Blood Required</th>
+                                    <th>Hospital & Location</th>
+                                    <th>Units</th>
+                                    <th>Urgency</th>
+                                    <th>Assigned Worker</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminRequestsBody">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =========================================================
+                 SECTION 6: SYSTEM AUDIT LOGS (SECURITY & ACTIVITY AUDIT)
+                 ========================================================= -->
+            <div class="admin-section" id="section-audit" style="display: none;">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-list-check" style="color: #7c3aed;"></i>
+                            <span>System Security & Operational Audit Trail</span>
+                        </div>
+                        <span style="font-size: 13px; color: var(--text-muted);"><i class="fa-solid fa-shield"></i> Cryptographically Logged Events</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="adminAuditTable">
+                            <thead>
+                                <tr>
+                                    <th>Log ID</th>
+                                    <th>Event Action</th>
+                                    <th>Actor ID & Role</th>
+                                    <th>Event Details</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminAuditBody">
+                                <!-- Loaded dynamically via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- =============================================================
+         MODALS (Create Manager, Edit Manager, Create Worker, Edit Worker)
+         ============================================================= -->
+
+    <!-- Modal 1: Create Manager Account -->
+    <div class="modal-overlay" id="addManagerModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeAddManagerModal"><i class="fa-solid fa-xmark"></i></button>
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);">
+                    <i class="fa-solid fa-user-tie" style="color: #7c3aed;"></i> Create Hospital Manager Account
+                </h3>
+                <p style="color: var(--text-muted); font-size: 13.5px;">Auto-generates sequential Manager ID (LD-MGR-XXX) & secure temp password</p>
+            </div>
+
+            <form id="addManagerForm">
+                <div class="form-group">
+                    <label for="newManagerId"><i class="fa-solid fa-id-badge"></i> Auto-Generated Manager ID</label>
+                    <input type="text" id="newManagerId" readonly style="background: #f1f5f9; font-weight: 700; color: #7c3aed; cursor: not-allowed;" placeholder="Generating unique ID...">
+                </div>
+
+                <div class="form-group">
+                    <label for="newManagerName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="newManagerName" placeholder="Dr. Full Name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newManagerEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="newManagerEmail" placeholder="manager@lifedrop.org" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newManagerPhone"><i class="fa-solid fa-phone"></i> Mobile Phone</label>
+                        <input type="tel" id="newManagerPhone" placeholder="10-digit number" pattern="[6-9][0-9]{9}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newManagerDept"><i class="fa-solid fa-hospital"></i> Hospital / Blood Bank Name</label>
+                    <input type="text" id="newManagerDept" placeholder="e.g. Belagavi District Blood Bank" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); margin-top: 14px;">
+                    <i class="fa-solid fa-check"></i> Generate Manager Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 2: Edit Manager Account -->
+    <div class="modal-overlay" id="editManagerModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeEditManagerModal"><i class="fa-solid fa-xmark"></i></button>
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);">
+                    <i class="fa-solid fa-user-pen" style="color: #7c3aed;"></i> Edit Manager Details
+                </h3>
+            </div>
+
+            <form id="editManagerForm">
+                <input type="hidden" id="editManagerId">
+
+                <div class="form-group">
+                    <label for="dispEditMgrId"><i class="fa-solid fa-id-badge"></i> Manager ID (Fixed)</label>
+                    <input type="text" id="dispEditMgrId" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700;">
+                </div>
+
+                <div class="form-group">
+                    <label for="editManagerName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="editManagerName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editManagerEmail"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                        <input type="email" id="editManagerEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editManagerPhone"><i class="fa-solid fa-phone"></i> Mobile Phone</label>
+                        <input type="tel" id="editManagerPhone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editManagerDept"><i class="fa-solid fa-hospital"></i> Hospital / Blood Bank</label>
+                    <input type="text" id="editManagerDept" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); margin-top: 14px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Manager Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 3: Create Worker Account (with Manager Assignment) -->
+    <div class="modal-overlay" id="addWorkerModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeAddWorkerModal"><i class="fa-solid fa-xmark"></i></button>
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);">
+                    <i class="fa-solid fa-user-plus" style="color: #0284c7;"></i> Create Field Worker Account
+                </h3>
+                <p style="color: var(--text-muted); font-size: 13.5px;">Auto-generates sequential Worker ID (LD-WRK-XXX) & links to a Manager</p>
+            </div>
+
+            <form id="addWorkerForm">
+                <div class="form-group">
+                    <label for="newWorkerId"><i class="fa-solid fa-id-badge"></i> Auto-Generated Worker ID</label>
+                    <input type="text" id="newWorkerId" readonly style="background: #f1f5f9; font-weight: 700; color: #0284c7; cursor: not-allowed;" placeholder="Generating unique ID...">
+                </div>
+
+                <div class="form-group">
+                    <label for="newWorkerName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="newWorkerName" placeholder="Enter worker's full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newWorkerPhone"><i class="fa-solid fa-phone"></i> Mobile Phone</label>
+                        <input type="tel" id="newWorkerPhone" placeholder="10-digit number" pattern="[6-9][0-9]{9}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newWorkerManagerSelect"><i class="fa-solid fa-user-tie"></i> Assign to Manager</label>
+                        <select id="newWorkerManagerSelect" required>
+                            <!-- Populated with all available managers -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newWorkerZone"><i class="fa-solid fa-location-dot"></i> Assigned Zone / Hospitals</label>
+                    <input type="text" id="newWorkerZone" placeholder="e.g. Belagavi South & Civil Hospital" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); margin-top: 14px;">
+                    <i class="fa-solid fa-check"></i> Generate Worker Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 4: Edit Worker Account & Reassign Manager -->
+    <div class="modal-overlay" id="editWorkerModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeEditWorkerModal"><i class="fa-solid fa-xmark"></i></button>
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);">
+                    <i class="fa-solid fa-user-pen" style="color: #0284c7;"></i> Edit Worker & Reassign Manager
+                </h3>
+            </div>
+
+            <form id="editWorkerForm">
+                <input type="hidden" id="editWorkerId">
+
+                <div class="form-group">
+                    <label for="dispEditWrkId"><i class="fa-solid fa-id-badge"></i> Worker ID (Fixed)</label>
+                    <input type="text" id="dispEditWrkId" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700;">
+                </div>
+
+                <div class="form-group">
+                    <label for="editWorkerName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <input type="text" id="editWorkerName" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editWorkerPhone"><i class="fa-solid fa-phone"></i> Mobile Phone</label>
+                        <input type="tel" id="editWorkerPhone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editWorkerManagerSelect"><i class="fa-solid fa-user-tie"></i> Assigned Manager</label>
+                        <select id="editWorkerManagerSelect" required>
+                            <!-- Populated with managers -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editWorkerZone"><i class="fa-solid fa-location-dot"></i> Assigned Hospital Zone</label>
+                    <input type="text" id="editWorkerZone" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); margin-top: 14px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Worker Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal 5: One-Time Credentials Display Dialog -->
+    <div class="modal-overlay" id="credsCreatedModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeCredsCreatedModal"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 54px; height: 54px; border-radius: 50%; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px;">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);" id="credsModalTitle">Account Created Successfully!</h3>
+                <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 4px;">Share these temporary credentials with the staff member</p>
+            </div>
+
+            <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                    <span style="font-size: 13px; color: var(--text-muted);">Account ID:</span>
+                    <strong style="color: var(--primary); font-family: monospace; font-size: 16px;" id="dispNewAccountId">LD-MGR-XXX</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                    <span style="font-size: 13px; color: var(--text-muted);">One-Time Temp Password:</span>
+                    <strong style="color: #b91c1c; font-family: monospace; font-size: 16px;" id="dispNewTempPass">LD@xxxxxx</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-size: 13px; color: var(--text-muted);">Assigned To:</span>
+                    <strong id="dispNewAccountName">Staff Member</strong>
+                </div>
+            </div>
+
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; font-size: 12px; color: #92400e; margin-bottom: 20px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Security Notice:</strong> The user will be required to change this temporary password immediately upon their first login.
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnCopyCredsModal">
+                <i class="fa-solid fa-copy"></i> Copy Credentials to Clipboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead" style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer" style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="notif-drawer-body" id="notifDrawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>

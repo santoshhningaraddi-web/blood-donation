@@ -1,0 +1,17 @@
+{
+  "name": "life-drop",
+  "version": "3.0.0",
+  "description": "LIFE DROP 3.0 - Next Generation Blood Donation Management Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "blood-donation",
+    "healthcare",
+    "lifedrop"
+  ],
+  "author": "LIFE DROP Team",
+  "license": "ISC"
+}
+

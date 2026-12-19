@@ -1,0 +1,13 @@
+{
+  "platformName": "LIFE DROP 3.0",
+  "tagline": "Every Drop Counts. Every Life Matters.",
+  "emergencyHotline": "+91 800-LIFE-DROP",
+  "autoMatchCompatibility": true,
+  "allowPublicDonorSearch": true,
+  "defaultUnitsPerRequest": 1,
+  "maintenanceMode": false,
+  "contactEmail": "support@lifedrop.org",
+  "lastUpdated": "2026-11-02T10:00:00.000Z",
+  "updatedBy": "LD-ADMIN-001"
+}
+

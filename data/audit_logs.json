@@ -1,0 +1,1538 @@
+[
+  {
+    "id": "LOG-192",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-12-09T08:28:53.836Z"
+  },
+  {
+    "id": "LOG-191",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=13",
+    "timestamp": "2026-12-09T08:28:53.776Z"
+  },
+  {
+    "id": "LOG-190",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-12-08T17:56:23.672Z"
+  },
+  {
+    "id": "LOG-189",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=13",
+    "timestamp": "2026-12-08T17:56:23.163Z"
+  },
+  {
+    "id": "LOG-188",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-12-08T17:55:38.243Z"
+  },
+  {
+    "id": "LOG-187",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=13",
+    "timestamp": "2026-12-08T17:55:38.092Z"
+  },
+  {
+    "id": "LOG-186",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=14, Excluded=0",
+    "timestamp": "2026-12-08T15:34:13.372Z"
+  },
+  {
+    "id": "LOG-185",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-12-08T15:27:39.303Z"
+  },
+  {
+    "id": "LOG-184",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=13",
+    "timestamp": "2026-12-08T15:27:39.214Z"
+  },
+  {
+    "id": "LOG-183",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=14, Excluded=0",
+    "timestamp": "2026-11-29T16:33:16.380Z"
+  },
+  {
+    "id": "LOG-182",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T11:01:10.764Z"
+  },
+  {
+    "id": "LOG-181",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=gadag, Results=1, Excluded=13",
+    "timestamp": "2026-11-02T10:58:40.527Z"
+  },
+  {
+    "id": "LOG-180",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=All, Results=9, Excluded=5",
+    "timestamp": "2026-11-02T10:58:37.413Z"
+  },
+  {
+    "id": "LOG-179",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=14, Excluded=0",
+    "timestamp": "2026-11-02T10:58:33.220Z"
+  },
+  {
+    "id": "LOG-178",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:58:21.468Z"
+  },
+  {
+    "id": "LOG-177",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=O-, Location=gadag, Results=0, Excluded=14",
+    "timestamp": "2026-11-02T10:58:11.088Z"
+  },
+  {
+    "id": "LOG-176",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=O+, Location=gadag, Results=0, Excluded=14",
+    "timestamp": "2026-11-02T10:58:06.705Z"
+  },
+  {
+    "id": "LOG-175",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=O+, Location=All, Results=4, Excluded=10",
+    "timestamp": "2026-11-02T10:58:04.265Z"
+  },
+  {
+    "id": "LOG-174",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=14, Excluded=0",
+    "timestamp": "2026-11-02T10:57:55.672Z"
+  },
+  {
+    "id": "LOG-173",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:57:28.815Z"
+  },
+  {
+    "id": "LOG-172",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=O+, Location=balgum, Results=0, Excluded=14",
+    "timestamp": "2026-11-02T10:57:16.092Z"
+  },
+  {
+    "id": "LOG-171",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=O+, Location=Bal, Results=0, Excluded=14",
+    "timestamp": "2026-11-02T10:57:13.421Z"
+  },
+  {
+    "id": "LOG-170",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Bal, Results=0, Excluded=14",
+    "timestamp": "2026-11-02T10:57:05.017Z"
+  },
+  {
+    "id": "LOG-169",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=B, Results=7, Excluded=7",
+    "timestamp": "2026-11-02T10:57:03.256Z"
+  },
+  {
+    "id": "LOG-168",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=All, Results=9, Excluded=5",
+    "timestamp": "2026-11-02T10:56:56.232Z"
+  },
+  {
+    "id": "LOG-167",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=14, Excluded=0",
+    "timestamp": "2026-11-02T10:56:47.612Z"
+  },
+  {
+    "id": "LOG-166",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=14, Excluded=0",
+    "timestamp": "2026-11-02T10:56:00.494Z"
+  },
+  {
+    "id": "LOG-165",
+    "action": "DONOR_REGISTERED",
+    "actorId": "LD-DNR-014",
+    "actorRole": "donor",
+    "details": "New voluntary donor registered: Pratibha (A+) in Bagalkot",
+    "timestamp": "2026-11-02T10:54:50.221Z"
+  },
+  {
+    "id": "LOG-164",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T10:53:15.931Z"
+  },
+  {
+    "id": "LOG-163",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:51:52.099Z"
+  },
+  {
+    "id": "LOG-162",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T10:51:33.453Z"
+  },
+  {
+    "id": "LOG-161",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:46:58.979Z"
+  },
+  {
+    "id": "LOG-160",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:44:35.869Z"
+  },
+  {
+    "id": "LOG-159",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:43:38.437Z"
+  },
+  {
+    "id": "LOG-158",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T10:43:06.022Z"
+  },
+  {
+    "id": "LOG-157",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:42:56.229Z"
+  },
+  {
+    "id": "LOG-156",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:42:28.717Z"
+  },
+  {
+    "id": "LOG-155",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:41:57.146Z"
+  },
+  {
+    "id": "LOG-154",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T10:41:57.066Z"
+  },
+  {
+    "id": "LOG-153",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Access Denied on GET /api/admin/dashboard-stats - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:41:48.506Z"
+  },
+  {
+    "id": "LOG-152",
+    "action": "DONOR_VERIFICATION_DECISION",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Donor LD-DNR-013 verification set to Verified",
+    "timestamp": "2026-11-02T10:41:48.493Z"
+  },
+  {
+    "id": "LOG-151",
+    "action": "WORKER_TRANSFERRED",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Transferred worker LD-WRK-005 from LD-MGR-002 to LD-MGR-001 (Dr. Rajesh Varma)",
+    "timestamp": "2026-11-02T10:41:48.480Z"
+  },
+  {
+    "id": "LOG-150",
+    "action": "WORKER_TRANSFERRED",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Transferred worker LD-WRK-005 from LD-MGR-001 to LD-MGR-002 (Dr. Meena Deshpande)",
+    "timestamp": "2026-11-02T10:41:48.461Z"
+  },
+  {
+    "id": "LOG-149",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Attempted unauthorized password change for target account LD-ADMIN-001",
+    "timestamp": "2026-11-02T10:41:48.447Z"
+  },
+  {
+    "id": "LOG-148",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on POST /api/workers/create - Requires role: [admin, manager]",
+    "timestamp": "2026-11-02T10:41:48.437Z"
+  },
+  {
+    "id": "LOG-147",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/manager/dashboard-stats - Requires role: [manager, admin]",
+    "timestamp": "2026-11-02T10:41:48.429Z"
+  },
+  {
+    "id": "LOG-146",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/admin/audit-logs - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:41:48.420Z"
+  },
+  {
+    "id": "LOG-145",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/admin/dashboard-stats - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:41:48.412Z"
+  },
+  {
+    "id": "LOG-144",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Manager attempted to toggle worker LD-WRK-006 of another team (LD-MGR-002)",
+    "timestamp": "2026-11-02T10:41:48.404Z"
+  },
+  {
+    "id": "LOG-143",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Manager attempted to edit worker LD-WRK-006 of another manager (LD-MGR-002)",
+    "timestamp": "2026-11-02T10:41:48.393Z"
+  },
+  {
+    "id": "LOG-142",
+    "action": "USER_LOGIN",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:41:48.331Z"
+  },
+  {
+    "id": "LOG-141",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-002",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:41:48.230Z"
+  },
+  {
+    "id": "LOG-140",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:41:48.159Z"
+  },
+  {
+    "id": "LOG-139",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:41:48.079Z"
+  },
+  {
+    "id": "LOG-138",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Access Denied on GET /api/admin/dashboard-stats - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:35:49.724Z"
+  },
+  {
+    "id": "LOG-137",
+    "action": "DONOR_VERIFICATION_DECISION",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Donor LD-DNR-013 verification set to Verified",
+    "timestamp": "2026-11-02T10:35:49.715Z"
+  },
+  {
+    "id": "LOG-136",
+    "action": "WORKER_TRANSFERRED",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Transferred worker LD-WRK-005 from LD-MGR-002 to LD-MGR-001 (Dr. Rajesh Varma)",
+    "timestamp": "2026-11-02T10:35:49.703Z"
+  },
+  {
+    "id": "LOG-135",
+    "action": "WORKER_TRANSFERRED",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Transferred worker LD-WRK-005 from LD-MGR-001 to LD-MGR-002 (Dr. Meena Deshpande)",
+    "timestamp": "2026-11-02T10:35:49.685Z"
+  },
+  {
+    "id": "LOG-134",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Attempted unauthorized password change for target account LD-ADMIN-001",
+    "timestamp": "2026-11-02T10:35:49.674Z"
+  },
+  {
+    "id": "LOG-133",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on POST /api/workers/create - Requires role: [admin, manager]",
+    "timestamp": "2026-11-02T10:35:49.667Z"
+  },
+  {
+    "id": "LOG-132",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/manager/dashboard-stats - Requires role: [manager, admin]",
+    "timestamp": "2026-11-02T10:35:49.661Z"
+  },
+  {
+    "id": "LOG-131",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/admin/audit-logs - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:35:49.654Z"
+  },
+  {
+    "id": "LOG-130",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/admin/dashboard-stats - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:35:49.648Z"
+  },
+  {
+    "id": "LOG-129",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Manager attempted to toggle worker LD-WRK-006 of another team (LD-MGR-002)",
+    "timestamp": "2026-11-02T10:35:49.641Z"
+  },
+  {
+    "id": "LOG-128",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Manager attempted to edit worker LD-WRK-006 of another manager (LD-MGR-002)",
+    "timestamp": "2026-11-02T10:35:49.633Z"
+  },
+  {
+    "id": "LOG-127",
+    "action": "USER_LOGIN",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:35:49.586Z"
+  },
+  {
+    "id": "LOG-126",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-002",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:35:49.517Z"
+  },
+  {
+    "id": "LOG-125",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:35:49.445Z"
+  },
+  {
+    "id": "LOG-124",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:35:49.364Z"
+  },
+  {
+    "id": "LOG-123",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:35:40.153Z"
+  },
+  {
+    "id": "LOG-122",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T10:35:40.078Z"
+  },
+  {
+    "id": "LOG-121",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:35:22.474Z"
+  },
+  {
+    "id": "LOG-120",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T10:35:22.400Z"
+  },
+  {
+    "id": "LOG-119",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T10:33:59.237Z"
+  },
+  {
+    "id": "LOG-118",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Access Denied on GET /api/admin/dashboard-stats - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:33:48.761Z"
+  },
+  {
+    "id": "LOG-117",
+    "action": "DONOR_VERIFICATION_DECISION",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Donor LD-DNR-013 verification set to Verified",
+    "timestamp": "2026-11-02T10:33:48.749Z"
+  },
+  {
+    "id": "LOG-116",
+    "action": "WORKER_TRANSFERRED",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Transferred worker LD-WRK-005 from LD-MGR-002 to LD-MGR-001 (Dr. Rajesh Varma)",
+    "timestamp": "2026-11-02T10:33:48.736Z"
+  },
+  {
+    "id": "LOG-115",
+    "action": "WORKER_TRANSFERRED",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Transferred worker LD-WRK-005 from LD-MGR-001 to LD-MGR-002 (Dr. Meena Deshpande)",
+    "timestamp": "2026-11-02T10:33:48.720Z"
+  },
+  {
+    "id": "LOG-114",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Attempted unauthorized password change for target account LD-ADMIN-001",
+    "timestamp": "2026-11-02T10:33:48.706Z"
+  },
+  {
+    "id": "LOG-113",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on POST /api/workers/create - Requires role: [admin, manager]",
+    "timestamp": "2026-11-02T10:33:48.699Z"
+  },
+  {
+    "id": "LOG-112",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/manager/dashboard-stats - Requires role: [manager, admin]",
+    "timestamp": "2026-11-02T10:33:48.692Z"
+  },
+  {
+    "id": "LOG-111",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/admin/audit-logs - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:33:48.684Z"
+  },
+  {
+    "id": "LOG-110",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Access Denied on GET /api/admin/dashboard-stats - Requires role: [admin]",
+    "timestamp": "2026-11-02T10:33:48.677Z"
+  },
+  {
+    "id": "LOG-109",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Manager attempted to toggle worker LD-WRK-006 of another team (LD-MGR-002)",
+    "timestamp": "2026-11-02T10:33:48.668Z"
+  },
+  {
+    "id": "LOG-108",
+    "action": "UNAUTHORIZED_ACCESS_BLOCKED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Manager attempted to edit worker LD-WRK-006 of another manager (LD-MGR-002)",
+    "timestamp": "2026-11-02T10:33:48.657Z"
+  },
+  {
+    "id": "LOG-107",
+    "action": "USER_LOGIN",
+    "actorId": "LD-WRK-001",
+    "actorRole": "worker",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:33:48.580Z"
+  },
+  {
+    "id": "LOG-106",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-002",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:33:48.511Z"
+  },
+  {
+    "id": "LOG-105",
+    "action": "USER_LOGIN",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:33:48.427Z"
+  },
+  {
+    "id": "LOG-104",
+    "action": "USER_LOGIN",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Logged in successfully from role portal",
+    "timestamp": "2026-11-02T10:33:48.325Z"
+  },
+  {
+    "id": "LOG-103",
+    "action": "DATA_EXPORT_CSV",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Exported donors dataset as CSV",
+    "timestamp": "2026-11-02T10:01:12.077Z"
+  },
+  {
+    "id": "LOG-102",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T09:55:07.847Z"
+  },
+  {
+    "id": "LOG-101",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:54:30.912Z"
+  },
+  {
+    "id": "LOG-100",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T09:52:27.669Z"
+  },
+  {
+    "id": "LOG-099",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:45:42.024Z"
+  },
+  {
+    "id": "LOG-098",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:42:21.054Z"
+  },
+  {
+    "id": "LOG-097",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T09:27:07.761Z"
+  },
+  {
+    "id": "LOG-096",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:16:08.750Z"
+  },
+  {
+    "id": "LOG-095",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:16:07.227Z"
+  },
+  {
+    "id": "LOG-094",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=All, Results=8, Excluded=5",
+    "timestamp": "2026-11-02T09:16:00.225Z"
+  },
+  {
+    "id": "LOG-093",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=O+, Location=All, Results=4, Excluded=9",
+    "timestamp": "2026-11-02T09:15:53.238Z"
+  },
+  {
+    "id": "LOG-092",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=O+, Location=All, Results=4, Excluded=9",
+    "timestamp": "2026-11-02T09:15:33.841Z"
+  },
+  {
+    "id": "LOG-091",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T09:15:12.631Z"
+  },
+  {
+    "id": "LOG-090",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=ALL, Location=All, Results=13, Excluded=0",
+    "timestamp": "2026-11-02T09:15:06.668Z"
+  },
+  {
+    "id": "LOG-089",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:11:36.797Z"
+  },
+  {
+    "id": "LOG-088",
+    "action": "DONOR_STATUS_CHANGED",
+    "actorId": "LD-DNR-013",
+    "actorRole": "system",
+    "details": "Donor LD-DNR-013 status changed to Available",
+    "timestamp": "2026-11-02T09:11:36.791Z"
+  },
+  {
+    "id": "LOG-087",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=0, Excluded=13",
+    "timestamp": "2026-11-02T09:11:36.782Z"
+  },
+  {
+    "id": "LOG-086",
+    "action": "DONOR_STATUS_CHANGED",
+    "actorId": "LD-DNR-013",
+    "actorRole": "system",
+    "details": "Donor LD-DNR-013 status changed to Unavailable",
+    "timestamp": "2026-11-02T09:11:36.775Z"
+  },
+  {
+    "id": "LOG-085",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=B+, Location=Gadag, Results=0, Excluded=13",
+    "timestamp": "2026-11-02T09:11:36.766Z"
+  },
+  {
+    "id": "LOG-084",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=AB+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:11:36.760Z"
+  },
+  {
+    "id": "LOG-083",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=   Gadag   , Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:11:36.752Z"
+  },
+  {
+    "id": "LOG-082",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=GADAG, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:11:36.745Z"
+  },
+  {
+    "id": "LOG-081",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:11:36.738Z"
+  },
+  {
+    "id": "LOG-080",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query: Target=A+, Location=Gadag, Results=1, Excluded=12",
+    "timestamp": "2026-11-02T09:11:36.725Z"
+  },
+  {
+    "id": "LOG-079",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:20.533Z"
+  },
+  {
+    "id": "LOG-078",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:15.621Z"
+  },
+  {
+    "id": "LOG-077",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gadagl. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:12.627Z"
+  },
+  {
+    "id": "LOG-076",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gadal. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:12.100Z"
+  },
+  {
+    "id": "LOG-075",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gadl. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:11.734Z"
+  },
+  {
+    "id": "LOG-074",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gal. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:05.648Z"
+  },
+  {
+    "id": "LOG-073",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gl. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:03.975Z"
+  },
+  {
+    "id": "LOG-072",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in l. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:16:02.185Z"
+  },
+  {
+    "id": "LOG-071",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Bl. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:01.690Z"
+  },
+  {
+    "id": "LOG-070",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Bel. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:16:01.316Z"
+  },
+  {
+    "id": "LOG-069",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Behl. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:00.879Z"
+  },
+  {
+    "id": "LOG-068",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Behhl. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:16:00.197Z"
+  },
+  {
+    "id": "LOG-067",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Behl. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:15:59.857Z"
+  },
+  {
+    "id": "LOG-066",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Bel. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:55.560Z"
+  },
+  {
+    "id": "LOG-065",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Bela. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:53.584Z"
+  },
+  {
+    "id": "LOG-064",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Belag. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:52.721Z"
+  },
+  {
+    "id": "LOG-063",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Belaga. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:52.363Z"
+  },
+  {
+    "id": "LOG-062",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Belagav. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:51.602Z"
+  },
+  {
+    "id": "LOG-061",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Belagavi. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:45.581Z"
+  },
+  {
+    "id": "LOG-060",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in Belagavi. Found 4 matching donors.",
+    "timestamp": "2026-11-02T07:15:19.254Z"
+  },
+  {
+    "id": "LOG-059",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Belagavi. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:07.362Z"
+  },
+  {
+    "id": "LOG-058",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Belagavi. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:05.138Z"
+  },
+  {
+    "id": "LOG-057",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Belagav. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:04.651Z"
+  },
+  {
+    "id": "LOG-056",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Belaga. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:03.631Z"
+  },
+  {
+    "id": "LOG-055",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Belag. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:15:00.789Z"
+  },
+  {
+    "id": "LOG-054",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Bela. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:14:59.542Z"
+  },
+  {
+    "id": "LOG-053",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Bel. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:14:56.366Z"
+  },
+  {
+    "id": "LOG-052",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in Be. Found 6 matching donors.",
+    "timestamp": "2026-11-02T07:14:55.485Z"
+  },
+  {
+    "id": "LOG-051",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in B. Found 7 matching donors.",
+    "timestamp": "2026-11-02T07:14:52.166Z"
+  },
+  {
+    "id": "LOG-050",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in all cities. Found 7 matching donors.",
+    "timestamp": "2026-11-02T07:14:40.390Z"
+  },
+  {
+    "id": "LOG-049",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for ALL in all cities. Found 12 matching donors.",
+    "timestamp": "2026-11-02T07:14:31.427Z"
+  },
+  {
+    "id": "LOG-048",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in balgum. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:13:20.175Z"
+  },
+  {
+    "id": "LOG-047",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in all cities. Found 4 matching donors.",
+    "timestamp": "2026-11-02T07:13:08.690Z"
+  },
+  {
+    "id": "LOG-046",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in Hulk. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:12:56.223Z"
+  },
+  {
+    "id": "LOG-045",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in Hu. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:12:54.474Z"
+  },
+  {
+    "id": "LOG-044",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in H. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:12:53.614Z"
+  },
+  {
+    "id": "LOG-043",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in HUL. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:12:51.947Z"
+  },
+  {
+    "id": "LOG-042",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in HU. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:12:51.614Z"
+  },
+  {
+    "id": "LOG-041",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in H. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:12:48.853Z"
+  },
+  {
+    "id": "LOG-040",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in all cities. Found 4 matching donors.",
+    "timestamp": "2026-11-02T07:12:48.135Z"
+  },
+  {
+    "id": "LOG-039",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in h. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:12:46.891Z"
+  },
+  {
+    "id": "LOG-038",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for O+ in all cities. Found 4 matching donors.",
+    "timestamp": "2026-11-02T07:12:40.478Z"
+  },
+  {
+    "id": "LOG-037",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for ALL in all cities. Found 12 matching donors.",
+    "timestamp": "2026-11-02T07:12:35.427Z"
+  },
+  {
+    "id": "LOG-036",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for AB- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:09:22.483Z"
+  },
+  {
+    "id": "LOG-035",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for AB- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:09:21.192Z"
+  },
+  {
+    "id": "LOG-034",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:09:15.197Z"
+  },
+  {
+    "id": "LOG-033",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A- in all cities. Found 3 matching donors.",
+    "timestamp": "2026-11-02T07:09:08.509Z"
+  },
+  {
+    "id": "LOG-032",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for ALL in all cities. Found 12 matching donors.",
+    "timestamp": "2026-11-02T07:09:03.440Z"
+  },
+  {
+    "id": "LOG-031",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for ALL in all cities. Found 12 matching donors.",
+    "timestamp": "2026-11-02T07:08:05.062Z"
+  },
+  {
+    "id": "LOG-030",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:07:59.058Z"
+  },
+  {
+    "id": "LOG-029",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in all cities. Found 7 matching donors.",
+    "timestamp": "2026-11-02T07:07:56.538Z"
+  },
+  {
+    "id": "LOG-028",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for ALL in all cities. Found 12 matching donors.",
+    "timestamp": "2026-11-02T07:07:29.708Z"
+  },
+  {
+    "id": "LOG-027",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for AB- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:49.845Z"
+  },
+  {
+    "id": "LOG-026",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for AB- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:35.320Z"
+  },
+  {
+    "id": "LOG-025",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for AB- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:33.676Z"
+  },
+  {
+    "id": "LOG-024",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:22.837Z"
+  },
+  {
+    "id": "LOG-023",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A- in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:21.694Z"
+  },
+  {
+    "id": "LOG-022",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in gadag. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:14.554Z"
+  },
+  {
+    "id": "LOG-021",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in all cities. Found 7 matching donors.",
+    "timestamp": "2026-11-02T07:06:10.897Z"
+  },
+  {
+    "id": "LOG-020",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in R. Found 1 matching donors.",
+    "timestamp": "2026-11-02T07:06:10.500Z"
+  },
+  {
+    "id": "LOG-019",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ra. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:07.341Z"
+  },
+  {
+    "id": "LOG-018",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ram. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:06.984Z"
+  },
+  {
+    "id": "LOG-017",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramd. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:06.605Z"
+  },
+  {
+    "id": "LOG-016",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramdu. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:06.271Z"
+  },
+  {
+    "id": "LOG-015",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramdurg. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:06:00.217Z"
+  },
+  {
+    "id": "LOG-014",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ram. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:05:57.396Z"
+  },
+  {
+    "id": "LOG-013",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramd. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:05:55.055Z"
+  },
+  {
+    "id": "LOG-012",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramdu. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:05:54.661Z"
+  },
+  {
+    "id": "LOG-011",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramdur. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:05:54.314Z"
+  },
+  {
+    "id": "LOG-010",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramdurg. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:05:46.278Z"
+  },
+  {
+    "id": "LOG-009",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in Ramdurg. Found 0 matching donors.",
+    "timestamp": "2026-11-02T07:05:41.365Z"
+  },
+  {
+    "id": "LOG-008",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for A+ in all cities. Found 7 matching donors.",
+    "timestamp": "2026-11-02T07:05:38.678Z"
+  },
+  {
+    "id": "LOG-007",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for ALL in all cities. Found 12 matching donors.",
+    "timestamp": "2026-11-02T07:05:26.085Z"
+  },
+  {
+    "id": "LOG-006",
+    "action": "SMART_MATCH_QUERY",
+    "actorId": "PUBLIC_USER",
+    "actorRole": "public",
+    "details": "Smart compatibility query for B+ in all cities. Found 7 matching donors.",
+    "timestamp": "2026-11-02T07:02:18.490Z"
+  },
+  {
+    "id": "LOG-001",
+    "action": "SYSTEM_INIT",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "LIFE DROP 2.0 Next-Gen Platform Initialized",
+    "timestamp": "2026-10-28T06:49:00.061Z"
+  },
+  {
+    "id": "LOG-002",
+    "action": "MANAGER_CREATED",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Hospital Manager LD-MGR-002 created for Civil Hospital Blood Center",
+    "timestamp": "2026-10-30T06:49:00.063Z"
+  },
+  {
+    "id": "LOG-003",
+    "action": "WORKER_ASSIGNED",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Assigned field worker LD-WRK-001 to Belagavi North Zone",
+    "timestamp": "2026-10-31T06:49:00.063Z"
+  },
+  {
+    "id": "LOG-004",
+    "action": "EMERGENCY_DISPATCH",
+    "actorId": "LD-MGR-001",
+    "actorRole": "manager",
+    "details": "Emergency Request REQ-104 marked as Fulfilled",
+    "timestamp": "2026-11-01T06:49:00.063Z"
+  },
+  {
+    "id": "LOG-005",
+    "action": "SECURITY_AUDIT",
+    "actorId": "LD-ADMIN-001",
+    "actorRole": "admin",
+    "details": "Master Control Center integrity and RBAC verification completed",
+    "timestamp": "2026-11-02T06:49:00.063Z"
+  }
+]

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Voluntary Donor | LIFE DROP 2.0</title>
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> <span class="badge-v3">3.0</span></span>
+                    <span class="logo-subtitle">Donor Registration</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Find Blood</a>
+                <a href="register.html" class="active"><i class="fa-solid fa-hand-holding-heart"></i> Become a Donor</a>
+                <a href="emergency.html" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> Emergency Request</a>
+                <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+
+                <!-- Language Selector -->
+                <div class="lang-picker-wrap">
+                    <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                    <select class="lang-picker-select" id="langSelect" title="Select Language">
+                        <option value="en">EN</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- Notification Bell Button -->
+                <button type="button" class="nav-notif-btn" id="navNotifBtn" title="View Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="navNotifBadge">3</span>
+                </button>
+
+                <!-- Dark / Light Theme Switcher -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="max-width: 800px; padding-top: 30px; padding-bottom: 50px;">
+            <div class="form-container" style="box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08); border-radius: 16px;">
+                <div class="form-header">
+                    <div class="form-header-icon" style="background: #fee2e2; color: #dc2626;">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h1>Become a Voluntary Blood Hero ❤️</h1>
+                    <p>Register as a certified donor, receive your Digital Donor ID Card, and unlock your first life-saving achievement badge.</p>
+                </div>
+
+                <form id="donorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name"><i class="fa-solid fa-user"></i> Full Legal Name</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-user input-icon"></i>
+                                <input type="text" id="name" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email"><i class="fa-solid fa-envelope"></i> Email Address</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-envelope input-icon"></i>
+                                <input type="email" id="email" placeholder="example@email.com" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone"><i class="fa-solid fa-phone"></i> Mobile Phone Number</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-phone input-icon"></i>
+                                <input type="tel" id="phone" placeholder="10-digit mobile number"
+                                    pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit mobile number starting with 6, 7, 8, or 9" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password"><i class="fa-solid fa-lock"></i> Account Password</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-lock input-icon"></i>
+                                <input type="password" id="password" placeholder="Create a password (for login)" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age"><i class="fa-solid fa-cake-candles"></i> Age (18 - 65 Years)</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-cake-candles input-icon"></i>
+                                <input type="number" id="age" min="18" max="65"
+                                    placeholder="Enter your age" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="blood"><i class="fa-solid fa-droplet"></i> Blood Group</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-droplet input-icon"></i>
+                                <select id="blood" required>
+                                    <option value="">Select Blood Group</option>
+                                    <option value="A+">A+</option>
+                                    <option value="A-">A-</option>
+                                    <option value="B+">B+</option>
+                                    <option value="B-">B-</option>
+                                    <option value="O+">O+</option>
+                                    <option value="O-">O-</option>
+                                    <option value="AB+">AB+</option>
+                                    <option value="AB-">AB-</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city"><i class="fa-solid fa-location-dot"></i> City / District</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-location-dot input-icon"></i>
+                            <input type="text" id="city" placeholder="Example: Belagavi, Hubli, Bangalore" required>
+                        </div>
+                    </div>
+
+                    <div class="consent-box" style="margin-top: 10px; margin-bottom: 20px;">
+                        <label class="consent-label">
+                            <input type="checkbox" id="consent" required>
+                            <span>I certify that I meet voluntary donation criteria (Weight ≥ 50kg, Good Health) and consent to voluntary emergency coordination.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="padding: 14px; font-size: 16px;">
+                        <i class="fa-solid fa-heart"></i> Register & Issue Digital Donor ID
+                    </button>
+                </form>
+
+                <div id="message" class="message-box"></div>
+
+                <div class="form-footer">
+                    Already registered? <a href="login.html">Login to view your Digital ID & Certificate</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal 1: Digital Donor ID Card Dialog -->
+    <div class="modal-overlay" id="donorIdModal">
+        <div class="modal-card" style="max-width: 520px; text-align: left;">
+            <button type="button" class="modal-close" id="closeDonorIdModal"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div style="text-align: center; margin-bottom: 16px;">
+                <span style="font-size: 11.5px; font-weight: 800; color: #10b981; background: #ecfdf5; padding: 4px 12px; border-radius: 20px; text-transform: uppercase;">
+                    <i class="fa-solid fa-circle-check"></i> Registration Verified
+                </span>
+                <h3 style="font-size: 21px; font-weight: 800; color: var(--text-dark); margin-top: 6px;">Your Official Digital Donor Card</h3>
+            </div>
+
+            <!-- Digital Holographic Card -->
+            <div class="digital-id-card">
+                <div class="id-card-top">
+                    <div class="id-card-brand">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div>
+                            <strong style="letter-spacing: 0.5px; font-size: 16px;">LIFE DROP 2.0</strong>
+                            <div style="font-size: 10px; color: #cbd5e1; text-transform: uppercase;">Certified Voluntary Donor</div>
+                        </div>
+                    </div>
+                    <div class="id-card-chip"></div>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Donor Full Name</div>
+                    <div style="font-size: 19px; font-weight: 800; color: #ffffff;" id="dispCardName">Donor Name</div>
+                </div>
+
+                <div class="id-card-body">
+                    <div>
+                        <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px;">Donor ID</div>
+                        <div style="font-family: monospace; font-size: 15px; font-weight: 800; color: #fca5a5;" id="dispCardId">LD-DNR-000</div>
+                        
+                        <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">Registered City: <strong style="color: white;" id="dispCardCity">Belagavi</strong></div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <div class="id-blood-badge" id="dispCardBlood">O+</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 10px; margin-top: 14px;">
+                <button type="button" class="btn btn-primary btn-block" id="btnOpenCertFromCard" style="font-size: 13.5px;">
+                    <i class="fa-solid fa-award"></i> View Official Certificate
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="window.print()" style="font-size: 13.5px;">
+                    <i class="fa-solid fa-print"></i> Print Card
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Official Appreciation Certificate Modal -->
+    <div class="modal-overlay" id="donorCertModal">
+        <div class="modal-card" style="max-width: 680px; text-align: left;">
+            <button type="button" class="modal-close" id="closeDonorCertModal"><i class="fa-solid fa-xmark"></i></button>
+
+            <!-- Formal Certificate Sheet -->
+            <div class="certificate-sheet">
+                <div class="cert-gold-seal">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+
+                <div class="cert-title">Certificate of Lifesaving Appreciation</div>
+                <p style="font-size: 13px; color: #64748b; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;">
+                    Issued by LIFE DROP 2.0 National Healthcare Network
+                </p>
+
+                <p style="margin-top: 20px; font-size: 14px; color: #475569;">
+                    This official certificate is proudly presented to:
+                </p>
+
+                <div class="cert-recipient-name" id="certDonorName">Donor Name</div>
+
+                <p style="font-size: 14.5px; color: #334155; line-height: 1.6; max-width: 520px; margin: 10px auto;">
+                    In recognition of noble commitment and registration as a voluntary blood donor with blood group <strong style="color: #b91c1c; font-size: 16px;" id="certDonorBlood">O+</strong>. Your willingness to give stands as an inspiring beacon of hope for human life.
+                </p>
+
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 15px;">
+                    <div style="text-align: left;">
+                        <span style="font-size: 11px; color: #94a3b8; display: block;">Verification ID:</span>
+                        <code style="font-weight: 800; color: #0f172a;" id="certDonorId">LD-DNR-000</code>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <i class="fa-solid fa-droplet" style="color: #dc2626; font-size: 20px;"></i>
+                        <span style="font-size: 11px; color: #64748b; display: block;">Official Verified Seal</span>
+                    </div>
+
+                    <div style="text-align: right;">
+                        <span style="font-size: 11px; color: #94a3b8; display: block;">Issue Date:</span>
+                        <strong style="font-size: 12px; color: #0f172a;" id="certDate">2026-11-02</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print / Download Button -->
+            <button type="button" class="btn btn-primary btn-block" onclick="window.print()" style="font-size: 15px; padding: 12px;">
+                <i class="fa-solid fa-print"></i> Print Official Certificate / Save as PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead" style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer" style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="notif-drawer-body" id="notifDrawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><i class="fa-solid fa-droplet" style="color: #ef4444;"></i> LIFE <span>DROP</span> 2.0</h3>
+                    <p>
+                        A dedicated digital blood finder platform committed to bridging the gap between donors and patients in critical need of life-saving blood.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="search.html">Smart Blood Match</a></li>
+                        <li><a href="register.html">Become a Donor</a></li>
+                        <li><a href="emergency.html">Emergency Request</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Need Help?</h4>
+                    <ul>
+                        <li><a href="emergency.html">Emergency Blood</a></li>
+                        <li><a href="login.html">Donor Dashboard</a></li>
+                        <li><a href="search.html">Compatibility Chart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Emergency Help</h4>
+                    <div class="emergency-helpline-box">
+                        <p>24x7 Emergency Blood Line:</p>
+                        <div class="phone-number">
+                            <i class="fa-solid fa-phone-volume"></i> 108 / 104
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP 2.0 | Every Drop Counts ❤️. All Rights Reserved.</p>
+                <p>Designed with care for human life</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

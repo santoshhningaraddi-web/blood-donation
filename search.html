@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Blood Donor Matching | LIFE DROP 2.0</title>
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> <span class="badge-v3">3.0</span></span>
+                    <span class="logo-subtitle">Smart Blood Matching</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="search.html" class="active"><i class="fa-solid fa-magnifying-glass"></i> Find Blood</a>
+                <a href="register.html"><i class="fa-solid fa-hand-holding-heart"></i> Become a Donor</a>
+                <a href="emergency.html" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> Emergency Request</a>
+                <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+
+                <!-- Language Selector -->
+                <div class="lang-picker-wrap">
+                    <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                    <select class="lang-picker-select" id="langSelect" title="Select Language">
+                        <option value="en">EN</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- Notification Bell Button -->
+                <button type="button" class="nav-notif-btn" id="navNotifBtn" title="View Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="navNotifBadge">3</span>
+                </button>
+
+                <!-- Dark / Light Theme Switcher -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="max-width: 1050px; padding-top: 30px; padding-bottom: 50px;">
+
+            <!-- Smart Match Header Banner -->
+            <div class="smart-match-header">
+                <div
+                    style="display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.25); border: 1px solid rgba(220, 38, 38, 0.4); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 12px;">
+                    <i class="fa-solid fa-microchip"></i> Next-Gen Medical Matching Engine
+                </div>
+                <h1 style="font-size: 32px; font-weight: 900; margin-bottom: 10px;">
+                    Smart Blood Donor Compatibility Matcher
+                </h1>
+                <p style="color: #cbd5e1; font-size: 15px; max-width: 720px; line-height: 1.6;">
+                    Select your patient's required blood group, location, and units. Our clinically validated algorithm
+                    identifies both <strong>Exact Matches</strong> and safe <strong>Compatible Alternative
+                        Donors</strong> in real-time.
+                </p>
+            </div>
+
+            <!-- Medical Disclaimer Notice -->
+            <div class="compat-disclaimer-banner">
+                <i class="fa-solid fa-shield-halved" style="font-size: 22px; color: #d97706; flex-shrink: 0;"></i>
+                <div>
+                    <strong>Medical Compatibility Notice:</strong>
+                    Donor suggestions are generated according to standard scientific ABO and Rh blood transfusion
+                    principles. Do not assume all donors are suitable; final biological compatibility and cross-matching
+                    must be confirmed by qualified hospital pathology staff.
+                </div>
+            </div>
+
+            <!-- Search & Filter Card -->
+            <div class="search-box-card"
+                style="box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); border-radius: 16px; padding: 26px;">
+
+                <!-- Quick Filter Pills -->
+                <div style="margin-bottom: 18px;">
+                    <span
+                        style="font-size: 12.5px; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 8px;">
+                        Quick Select Recipient Blood Type:
+                    </span>
+                    <div class="blood-pills-bar">
+                        <button type="button" class="blood-pill active" data-blood="ALL">All Groups</button>
+                        <button type="button" class="blood-pill" data-blood="A+">A+</button>
+                        <button type="button" class="blood-pill" data-blood="A-">A-</button>
+                        <button type="button" class="blood-pill" data-blood="B+">B+</button>
+                        <button type="button" class="blood-pill" data-blood="B-">B-</button>
+                        <button type="button" class="blood-pill" data-blood="O+">O+</button>
+                        <button type="button" class="blood-pill" data-blood="O-">O-</button>
+                        <button type="button" class="blood-pill" data-blood="AB+">AB+</button>
+                        <button type="button" class="blood-pill" data-blood="AB-">AB-</button>
+                    </div>
+                </div>
+
+                <form id="searchForm">
+                    <div class="form-row" style="grid-template-columns: 1.2fr 1.2fr 0.8fr;">
+                        <div class="form-group">
+                            <label for="searchBlood"><i class="fa-solid fa-droplet"></i> Required Blood Group</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-droplet input-icon"></i>
+                                <select id="searchBlood">
+                                    <option value="ALL">All Blood Groups (Broad Match)</option>
+                                    <option value="A+">A+ (A Positive)</option>
+                                    <option value="A-">A- (A Negative)</option>
+                                    <option value="B+">B+ (B Positive)</option>
+                                    <option value="B-">B- (B Negative)</option>
+                                    <option value="O+">O+ (O Positive)</option>
+                                    <option value="O-">O- (O Negative)</option>
+                                    <option value="AB+">AB+ (AB Positive - Universal Recipient)</option>
+                                    <option value="AB-">AB- (AB Negative)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="searchCity"><i class="fa-solid fa-location-dot"></i> City / Hospital Zone</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-location-dot input-icon"></i>
+                                <input type="text" id="searchCity" placeholder="e.g. Gadag, Belagavi, Hubli, Dharwad">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="searchUnits"><i class="fa-solid fa-box-archive"></i> Units Needed</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-box-archive input-icon"></i>
+                                <input type="number" id="searchUnits" min="1" max="10" value="1" placeholder="Units">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 15px;">
+                        <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer;">
+                            <input type="checkbox" id="filterAvailableOnly" checked style="width: 17px; height: 17px; accent-color: var(--primary);">
+                            <span>Show Available Donors Only</span>
+                        </label>
+
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button type="button" class="btn btn-secondary btn-sm" id="btnClearSearch" title="Reset all search filters">
+                                <i class="fa-solid fa-xmark"></i> Clear Filters
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshSearch" title="Reload donor records from database">
+                                <i class="fa-solid fa-rotate"></i> Refresh Results
+                            </button>
+                            <button type="submit" class="btn btn-primary" style="padding: 10px 22px;">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Run Smart Match
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Dynamic Search Results -->
+            <div id="results" style="margin-top: 30px;">
+                <!-- Populated dynamically via JavaScript with exact and compatible cards -->
+            </div>
+
+            <!-- Medical Compatibility Guide Reference -->
+            <div class="compat-box" style="margin-top: 40px;">
+                <h3
+                    style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-book-medical" style="color: var(--primary);"></i> Standard Blood Compatibility
+                    Quick Reference
+                </h3>
+                <div class="blood-grid">
+                    <div class="blood-card">
+                        <div class="blood-badge">O-</div>
+                        <div class="blood-info">
+                            <h4>Universal Red Cell Donor</h4>
+                            <p>Can safely donate red blood cells to <strong>all 8 blood types</strong>. Critical in
+                                emergency trauma when blood typing is pending.</p>
+                        </div>
+                    </div>
+                    <div class="blood-card">
+                        <div class="blood-badge">AB+</div>
+                        <div class="blood-info">
+                            <h4>Universal Red Cell Recipient</h4>
+                            <p>Can safely receive red blood cells from <strong>all 8 blood types</strong> (A+, A-, B+,
+                                B-, O+, O-, AB+, AB-).</p>
+                        </div>
+                    </div>
+                    <div class="blood-card">
+                        <div class="blood-badge">O+</div>
+                        <div class="blood-info">
+                            <h4>Most Common Group</h4>
+                            <p>Can donate red blood cells to: <strong>O+, A+, B+, AB+</strong>. Can receive from:
+                                <strong>O+ and O-</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="blood-card">
+                        <div class="blood-badge">A+ / B+</div>
+                        <div class="blood-info">
+                            <h4>Common Groups</h4>
+                            <p>Can receive from their own type and O groups. Always prioritize identical blood match
+                                when stock is available.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead"
+                        style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer"
+                        style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="notif-drawer-body" id="notifDrawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><i class="fa-solid fa-droplet" style="color: #ef4444;"></i> LIFE <span>DROP</span> 2.0</h3>
+                    <p>
+                        A dedicated digital blood finder platform committed to bridging the gap between donors and
+                        patients in critical need of life-saving blood.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="search.html">Smart Blood Match</a></li>
+                        <li><a href="register.html">Become a Donor</a></li>
+                        <li><a href="emergency.html">Emergency Request</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Can't Find Blood?</h4>
+                    <ul>
+                        <li><a href="emergency.html">Post Emergency Broadcast</a></li>
+                        <li><a href="register.html">Join Donor Network</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Emergency Help</h4>
+                    <div class="emergency-helpline-box">
+                        <p>24x7 Emergency Blood Line:</p>
+                        <div class="phone-number">
+                            <i class="fa-solid fa-phone-volume"></i> 108 / 104
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP 2.0 | Every Drop Counts ❤️. All Rights Reserved.</p>
+                <p>Designed with care for human life &bull; Next-Gen Smart Matching</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

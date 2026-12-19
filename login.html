@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login | LIFE DROP</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> <span class="badge-v3">3.0</span></span>
+                    <span class="logo-subtitle">Authentication Portal</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Find Blood</a>
+                <a href="register.html"><i class="fa-solid fa-hand-holding-heart"></i> Become a Donor</a>
+                <a href="emergency.html" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> Emergency Request</a>
+                <a href="login.html" class="active"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+
+                <!-- Language Selector -->
+                <div class="lang-picker-wrap">
+                    <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                    <select class="lang-picker-select" id="langSelect" title="Select Language">
+                        <option value="en">EN</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- Notification Bell Button -->
+                <button type="button" class="nav-notif-btn" id="navNotifBtn" title="View Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="navNotifBadge">3</span>
+                </button>
+
+                <!-- Dark / Light Theme Switcher -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="form-container" style="max-width: 620px;">
+
+                <!-- Security & Demo Notice -->
+                <div class="security-notice-banner">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <div>
+                        <strong>Demo Environment Notice:</strong> Role-based access control is simulated using
+                        client-side storage for testing. In production, authentication uses secure HTTP-only cookies,
+                        JWTs, and bcrypt/Argon2 password hashing.
+                    </div>
+                </div>
+
+                <div class="form-header">
+                    <div class="form-header-icon" id="portalHeaderIcon">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h1 id="portalTitle">Staff & Donor Portal</h1>
+                    <p id="portalSubtitle">Select your role to access your dashboard</p>
+                </div>
+
+                <!-- 4 Role Selector Tabs: Manager, Worker, Admin, Donor -->
+                <div class="role-tabs">
+                    <button type="button" class="role-tab active" data-role="manager" id="tabManager">
+                        <i class="fa-solid fa-user-tie"></i>
+                        <span>Manager</span>
+                    </button>
+                    <button type="button" class="role-tab" data-role="worker" id="tabWorker">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Worker</span>
+                    </button>
+                    <button type="button" class="role-tab" data-role="admin" id="tabAdmin">
+                        <i class="fa-solid fa-shield"></i>
+                        <span>Admin</span>
+                    </button>
+                    <button type="button" class="role-tab" data-role="donor" id="tabDonor">
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Donor</span>
+                    </button>
+                </div>
+
+                <!-- Dynamic Demo Credentials Helper Box -->
+                <div class="demo-creds-card" id="demoCredsBox">
+                    <div class="demo-creds-header">
+                        <span><i class="fa-solid fa-key" style="color: var(--primary);"></i> <span
+                                id="credsTitle">Manager Demo Account</span></span>
+                        <button type="button" class="btn-autofill" id="btnAutofill">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 1-Click Auto Fill
+                        </button>
+                    </div>
+                    <div class="demo-creds-grid">
+                        <div class="demo-creds-info" id="credsDetails">
+                            Login ID: <code>LD-MGR-001</code> &bull; Password: <code>manager123</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. MANAGER LOGIN FORM -->
+                <form id="managerLoginForm" class="role-login-form">
+                    <div class="form-group">
+                        <label for="managerId"><i class="fa-solid fa-id-badge"></i> Manager Login ID</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-id-badge input-icon"></i>
+                            <input type="text" id="managerId" placeholder="e.g. LD-MGR-001 or manager@lifedrop.org"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label for="managerPassword"><i class="fa-solid fa-lock"></i> Manager Password</label>
+                            <a href="#" class="forgot-pwd-trigger"
+                                style="font-size: 12px; color: var(--primary); font-weight: 600;">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="managerPassword" placeholder="Enter manager password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login as Manager
+                    </button>
+                </form>
+
+                <!-- 2. WORKER LOGIN FORM -->
+                <form id="workerLoginForm" class="role-login-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="workerId"><i class="fa-solid fa-id-card"></i> Worker ID / Work ID</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-id-card input-icon"></i>
+                            <input type="text" id="workerId" placeholder="e.g. LD-WRK-001 or worker@lifedrop.org" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label for="workerPassword"><i class="fa-solid fa-lock"></i> Worker Password</label>
+                            <a href="#" class="forgot-pwd-trigger"
+                                style="font-size: 12px; color: var(--primary); font-weight: 600;">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="workerPassword" placeholder="Enter worker password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block"
+                        style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login as Worker
+                    </button>
+                </form>
+
+                <!-- 3. ADMIN LOGIN FORM -->
+                <form id="adminLoginForm" class="role-login-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="adminId"><i class="fa-solid fa-user-shield"></i> Admin Login ID</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-user-shield input-icon"></i>
+                            <input type="text" id="adminId" placeholder="e.g. LD-ADMIN-001 or admin@lifedrop.org" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword"><i class="fa-solid fa-lock"></i> Admin Master Password</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="adminPassword" placeholder="Enter admin password" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block"
+                        style="background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);">
+                        <i class="fa-solid fa-shield-halved"></i> Login as Administrator
+                    </button>
+                </form>
+
+                <!-- 4. DONOR LOGIN FORM (PRESERVED) -->
+                <form id="donorLoginForm" class="role-login-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="loginEmail"><i class="fa-solid fa-envelope"></i> Registered Email Address</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" id="loginEmail" placeholder="your.email@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label for="loginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                            <a href="#" class="forgot-pwd-trigger"
+                                style="font-size: 12px; color: var(--primary); font-weight: 600;">Forgot Password?</a>
+                        </div>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="loginPassword" placeholder="Enter your password">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-heart"></i> Login as Donor
+                    </button>
+
+                    <div class="form-footer" style="margin-top: 15px;">
+                        New donor? <a href="register.html">Register yourself here</a>
+                    </div>
+                </form>
+
+                <!-- Status Feedback Message -->
+                <div id="loginMessage" class="message-box"></div>
+
+                <!-- Logged In User Profile Dashboard View (For Donors) -->
+                <div id="userProfileCard" class="user-profile-card">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h2 id="profileName">Donor Name</h2>
+                    <p style="color: var(--primary); font-weight: 700;">
+                        <i class="fa-solid fa-droplet"></i> Certified Lifesaver Hero
+                    </p>
+
+                    <div class="profile-meta-grid">
+                        <div class="profile-meta-item">
+                            <span>Blood Group</span>
+                            <strong id="profileBlood">O+</strong>
+                        </div>
+                        <div class="profile-meta-item">
+                            <span>City</span>
+                            <strong id="profileCity">Belagavi</strong>
+                        </div>
+                        <div class="profile-meta-item">
+                            <span>Mobile</span>
+                            <strong id="profilePhone">+91 9845123456</strong>
+                        </div>
+                        <div class="profile-meta-item">
+                            <span>Donor ID</span>
+                            <strong id="profileDonorId" style="color: var(--primary); font-family: monospace;">LD-DNR-001</strong>
+                        </div>
+                    </div>
+
+                    <!-- Digital Holographic ID Card Preview -->
+                    <div style="margin: 20px 0; text-align: left;">
+                        <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px; color: var(--text-dark);">
+                            <i class="fa-solid fa-id-card" style="color: #7c3aed;"></i> Your Digital Donor Identity Card
+                        </h4>
+                        <div class="digital-id-card" style="padding: 18px; margin-bottom: 12px;">
+                            <div class="id-card-top" style="margin-bottom: 12px;">
+                                <div class="id-card-brand">
+                                    <i class="fa-solid fa-droplet"></i>
+                                    <div>
+                                        <strong style="font-size: 14px;">LIFE DROP 2.0</strong>
+                                        <div style="font-size: 9px; color: #cbd5e1;">VERIFIED HERO</div>
+                                    </div>
+                                </div>
+                                <div class="id-card-chip" style="width: 32px; height: 24px;"></div>
+                            </div>
+                            <div style="font-size: 16px; font-weight: 800;" id="cardDonorName">Santosh Ningaraddi</div>
+                            <div class="id-card-body" style="margin-top: 10px;">
+                                <div>
+                                    <div style="font-family: monospace; font-size: 13px; color: #fca5a5;" id="cardDonorId">LD-DNR-001</div>
+                                    <div style="font-size: 10.5px; color: #94a3b8;">City: <span id="cardDonorCity">Belagavi</span></div>
+                                </div>
+                                <div class="id-blood-badge" id="cardDonorBlood" style="width: 48px; height: 48px; font-size: 18px;">B+</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="btn btn-secondary btn-sm" style="flex: 1; font-size: 12px;" onclick="window.print()">
+                                <i class="fa-solid fa-print"></i> Print Card
+                            </button>
+                            <button type="button" class="btn btn-primary btn-sm" id="btnOpenCertFromProfile" style="flex: 1; font-size: 12px;">
+                                <i class="fa-solid fa-award"></i> View Certificate
+                            </button>
+                        </div>
+                        <a href="donor-dashboard.html" class="btn btn-primary btn-block" style="margin-top: 12px; font-weight: 800; padding: 11px;">
+                            <i class="fa-solid fa-gauge-high"></i> Launch Personal Donor Command Center
+                        </a>
+                    </div>
+
+                    <!-- Achievement Badges -->
+                    <div style="text-align: left; margin: 20px 0;">
+                        <h4 style="font-size: 14px; font-weight: 800; margin-bottom: 8px; color: var(--text-dark);">
+                            <i class="fa-solid fa-trophy" style="color: #eab308;"></i> Donor Milestones & Badges
+                        </h4>
+                        <div class="badge-trophy-grid">
+                            <div class="badge-trophy-card">
+                                <div class="badge-trophy-icon" style="background: #fee2e2; color: #dc2626;"><i class="fa-solid fa-droplet"></i></div>
+                                <div class="badge-trophy-title">First Drop</div>
+                                <div class="badge-trophy-desc">Registered Hero</div>
+                            </div>
+                            <div class="badge-trophy-card">
+                                <div class="badge-trophy-icon" style="background: #fef3c7; color: #d97706;"><i class="fa-solid fa-award"></i></div>
+                                <div class="badge-trophy-title">Bronze Hero</div>
+                                <div class="badge-trophy-desc">2+ Donations</div>
+                            </div>
+                            <div class="badge-trophy-card">
+                                <div class="badge-trophy-icon" style="background: #f1f5f9; color: #64748b;"><i class="fa-solid fa-shield"></i></div>
+                                <div class="badge-trophy-title">Silver Guardian</div>
+                                <div class="badge-trophy-desc">5+ Donations</div>
+                            </div>
+                            <div class="badge-trophy-card">
+                                <div class="badge-trophy-icon" style="background: #fef9c3; color: #ca8a04;"><i class="fa-solid fa-crown"></i></div>
+                                <div class="badge-trophy-title">Gold Legend</div>
+                                <div class="badge-trophy-desc">10+ Donations</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <a href="search.html" class="btn btn-primary" style="flex: 1;">
+                            <i class="fa-solid fa-magnifying-glass"></i> View in Donors List
+                        </a>
+                        <button type="button" id="logoutBtn" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    Need emergency blood? <a href="emergency.html">Submit Emergency Request</a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal-overlay" id="forgotPwdModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="modalCloseBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div
+                    style="width: 50px; height: 50px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 12px;">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 800;">Password Reset Support</h3>
+                <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 6px;">
+                    Role credentials and staff access recovery
+                </p>
+            </div>
+
+            <div
+                style="background: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; font-size: 13px; line-height: 1.6; margin-bottom: 20px;">
+                <p><strong>Managers & Workers:</strong> For security compliance, password resets must be authorized by
+                    the Hospital Administration.</p>
+                <p style="margin-top: 8px;"><strong>Support Helpline:</strong> <code>admin-support@lifedrop.org</code>
+                    or contact <strong>Internal IT Ext: 402</strong>.</p>
+                <p style="margin-top: 8px;"><strong>Demo Access:</strong> You can click the <strong>"1-Click Auto
+                        Fill"</strong> button on the login screen to load default credentials.</p>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="modalGotItBtn">Got It</button>
+        </div>
+    </div>
+
+    <!-- First-Time Security Password Change Modal -->
+    <div class="modal-overlay" id="changePasswordModal">
+        <div class="modal-card">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 54px; height: 54px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px;">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 800;">First-Time Login Security Setup</h3>
+                <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 6px;">
+                    You are logging in with a temporary password. You must set a permanent secure password to continue.
+                </p>
+            </div>
+
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="changePwdUserId"><i class="fa-solid fa-id-badge"></i> Account ID</label>
+                    <input type="text" id="changePwdUserId" readonly style="background: #f1f5f9; cursor: not-allowed; font-weight: 700;">
+                </div>
+
+                <div class="form-group">
+                    <label for="currentTempPassword"><i class="fa-solid fa-lock"></i> Current Temporary Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" id="currentTempPassword" placeholder="Enter temporary password" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newSecurePassword"><i class="fa-solid fa-shield-halved"></i> New Permanent Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-shield-halved input-icon"></i>
+                        <input type="password" id="newSecurePassword" placeholder="At least 6 characters" minlength="6" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmSecurePassword"><i class="fa-solid fa-check-double"></i> Confirm New Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-check-double input-icon"></i>
+                        <input type="password" id="confirmSecurePassword" placeholder="Re-enter new password" minlength="6" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Update Password & Access Portal
+                </button>
+            </form>
+
+            <div id="changePwdMsg" class="message-box" style="margin-top: 14px;"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><i class="fa-solid fa-droplet" style="color: #ef4444;"></i> LIFE <span>DROP</span></h3>
+                    <p>
+                        A dedicated digital blood finder platform committed to bridging the gap between donors and
+                        patients in critical need of life-saving blood.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Staff Portals</h4>
+                    <ul>
+                        <li><a href="login.html">Manager Portal</a></li>
+                        <li><a href="login.html">Worker Portal</a></li>
+                        <li><a href="login.html">Admin Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="search.html">Find Blood</a></li>
+                        <li><a href="register.html">Become a Donor</a></li>
+                        <li><a href="emergency.html">Emergency Request</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Emergency Help</h4>
+                    <div class="emergency-helpline-box">
+                        <p>24x7 Emergency Blood Line:</p>
+                        <div class="phone-number">
+                            <i class="fa-solid fa-phone-volume"></i> 108 / 104
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP | Every Drop Counts ❤️. All Rights Reserved.</p>
+                <p>Designed with care for human life.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Official Appreciation Certificate Modal -->
+    <div class="modal-overlay" id="donorCertModal">
+        <div class="modal-card" style="max-width: 680px; text-align: left;">
+            <button type="button" class="modal-close" id="closeDonorCertModal"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="certificate-sheet">
+                <div class="cert-gold-seal">
+                    <i class="fa-solid fa-medal"></i>
+                </div>
+                <div class="cert-title">Certificate of Lifesaving Appreciation</div>
+                <p style="font-size: 13px; color: #64748b; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;">
+                    Issued by LIFE DROP 2.0 National Healthcare Network
+                </p>
+                <p style="margin-top: 20px; font-size: 14px; color: #475569;">
+                    This official certificate is proudly presented to:
+                </p>
+                <div class="cert-recipient-name" id="certDonorName">Donor Name</div>
+                <p style="font-size: 14.5px; color: #334155; line-height: 1.6; max-width: 520px; margin: 10px auto;">
+                    In recognition of noble commitment and registration as a voluntary blood donor with blood group <strong style="color: #b91c1c; font-size: 16px;" id="certDonorBlood">O+</strong>. Your willingness to give stands as an inspiring beacon of hope for human life.
+                </p>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 15px;">
+                    <div style="text-align: left;">
+                        <span style="font-size: 11px; color: #94a3b8; display: block;">Verification ID:</span>
+                        <code style="font-weight: 800; color: #0f172a;" id="certDonorId">LD-DNR-000</code>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fa-solid fa-droplet" style="color: #dc2626; font-size: 20px;"></i>
+                        <span style="font-size: 11px; color: #64748b; display: block;">Official Verified Seal</span>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="font-size: 11px; color: #94a3b8; display: block;">Issue Date:</span>
+                        <strong style="font-size: 12px; color: #0f172a;" id="certDate">2026-11-02</strong>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" onclick="window.print()" style="font-size: 15px; padding: 12px;">
+                <i class="fa-solid fa-print"></i> Print Official Certificate / Save as PDF
+            </button>
+        </div>
+    </div>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead" style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer" style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="notif-drawer-body" id="notifDrawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

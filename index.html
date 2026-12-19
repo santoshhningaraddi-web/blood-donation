@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFE DROP 2.0 | Next-Generation Blood Donation Platform</title>
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> <span class="badge-v3">3.0</span></span>
+                    <span class="logo-subtitle">Every Drop Counts. Every Life Matters.</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links & Action Controls -->
+            <nav>
+                <a href="index.html" class="active"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_find_blood">Find Blood</span></a>
+                <a href="register.html"><i class="fa-solid fa-hand-holding-heart"></i> <span data-i18n="nav_become_donor">Become a Donor</span></a>
+                <a href="emergency.html" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> <span data-i18n="nav_emergency">Emergency</span></a>
+                <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="nav_login">Login</span></a>
+
+                <!-- Language Selector -->
+                <div class="lang-picker-wrap">
+                    <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                    <select class="lang-picker-select" id="langSelect" title="Select Language">
+                        <option value="en">EN</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- Notification Bell Button -->
+                <button type="button" class="nav-notif-btn" id="navNotifBtn" title="View Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="navNotifBadge">3</span>
+                </button>
+
+                <!-- Dark / Light Theme Switcher -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Homepage Hero Section 2.0 -->
+        <section class="hero">
+            <div class="container hero-content">
+                <div class="hero-tag-glow">
+                    <i class="fa-solid fa-heart-pulse"></i> 24/7 Voluntary Medical Lifeline Network
+                </div>
+
+                <h1 class="hero-h1-gradient">
+                    ONE DONATION. THREE LIVES. INFINITE HOPE.
+                </h1>
+
+                <p class="hero-subtitle-2">
+                    Connecting blood donors with people who need them. Together, we make every second count.
+                </p>
+
+                <!-- Three Attractive Hero Buttons -->
+                <div class="hero-actions">
+                    <a href="search.html" class="btn btn-secondary" style="font-size: 15.5px; padding: 13px 26px;">
+                        <i class="fa-solid fa-magnifying-glass"></i> Find Blood Donors
+                    </a>
+                    <a href="register.html" class="btn btn-primary" style="font-size: 15.5px; padding: 13px 26px;">
+                        <i class="fa-solid fa-hand-holding-heart"></i> Become a Donor
+                    </a>
+                    <a href="emergency.html" class="btn btn-emergency" style="font-size: 15.5px; padding: 13px 26px;">
+                        <span class="pulse-dot"></span>
+                        <i class="fa-solid fa-truck-medical"></i> Emergency Blood Request
+                    </a>
+                </div>
+
+                <!-- Impact Live Counter Stats (Database Connected) -->
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-number" id="homeStatDonors">1,512+</div>
+                        <div class="stat-label">Active Verified Donors</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="stat-number" id="homeStatLives">865+</div>
+                        <div class="stat-label">Lives Saved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="stat-number" id="homeStatResponse">&lt; 15 Mins</div>
+                        <div class="stat-label">Average Response Time</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <div class="stat-number" id="homeStatCities">14 Cities</div>
+                        <div class="stat-label">Connected Hospitals</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Blood Group Availability Tracker Section -->
+        <section class="live-stock-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-satellite-dish"></i> Live Network Monitor</span>
+                    <h2 class="section-title">Blood Group Availability Tracker</h2>
+                    <p class="section-desc">
+                        Real-time blood group availability across all 8 major blood types based on active verified donor
+                        readiness.
+                    </p>
+                </div>
+
+                <!-- 8-Blood Group Pills Grid -->
+                <div class="stock-grid-8" id="homeBloodStockGrid">
+                    <!-- Populated dynamically via JavaScript with live database counts -->
+                </div>
+            </div>
+        </section>
+
+        <!-- How LIFE DROP Works Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-diagram-project"></i> Modern Workflow</span>
+                    <h2 class="section-title">How LIFE DROP 2.0 Works</h2>
+                    <p class="section-desc">
+                        Our intelligent medical matching system connects patient needs with voluntary donors in four
+                        seamless steps.
+                    </p>
+                </div>
+
+                <div class="steps-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="step-card">
+                        <span class="step-num">01</span>
+                        <div class="step-icon-wrap" style="background: #fee2e2; color: #dc2626;">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h3 class="step-title">1. Voluntary Registration</h3>
+                        <p class="step-desc">
+                            Donors register their verified blood group, contact information, and city in under 60
+                            seconds.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">02</span>
+                        <div class="step-icon-wrap" style="background: #e0f2fe; color: #0284c7;">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <h3 class="step-title">2. Smart Compatibility Match</h3>
+                        <p class="step-desc">
+                            Our medically validated algorithm calculates exact matches and safe compatible alternatives
+                            instantly.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">03</span>
+                        <div class="step-icon-wrap" style="background: #f3e8ff; color: #7c3aed;">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <h3 class="step-title">3. Emergency Broadcast</h3>
+                        <p class="step-desc">
+                            When urgency strikes, nearby matching heroes are alerted via SMS, call, and worker
+                            coordination.
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <span class="step-num">04</span>
+                        <div class="step-icon-wrap" style="background: #ecfdf5; color: #10b981;">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="step-title">4. Verified Life Saved</h3>
+                        <p class="step-desc">
+                            Clinical cross-matching is completed at the hospital, and donors earn verified digital
+                            certificates.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blood Donation Awareness & Eligibility Section -->
+        <section class="section" style="background: #f8fafc; padding: 60px 0;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-heart-pulse"></i> Medical Awareness</span>
+                    <h2 class="section-title">Can I Donate Blood? Eligibility Checklist</h2>
+                    <p class="section-desc">
+                        Review the medically approved criteria before donating blood to ensure complete donor and
+                        recipient safety.
+                    </p>
+                </div>
+
+                <div class="eligibility-container">
+                    <div class="checklist-grid">
+                        <div class="check-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <strong style="font-size: 14px; color: var(--text-dark);">Age Criteria (18 – 65
+                                    Years)</strong>
+                                <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Any healthy
+                                    individual between 18 and 65 years old can donate.</p>
+                            </div>
+                        </div>
+
+                        <div class="check-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <strong style="font-size: 14px; color: var(--text-dark);">Minimum Body Weight (50
+                                    kg+)</strong>
+                                <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Donors must
+                                    weigh at least 50 kg for standard 350ml donation safety.</p>
+                            </div>
+                        </div>
+
+                        <div class="check-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <strong style="font-size: 14px; color: var(--text-dark);">Hemoglobin Level (12.5
+                                    g/dL+)</strong>
+                                <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Ensures optimal
+                                    oxygen transportation and prevents post-donation fatigue.</p>
+                            </div>
+                        </div>
+
+                        <div class="check-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <div>
+                                <strong style="font-size: 14px; color: var(--text-dark);">Donation Interval (90
+                                    Days)</strong>
+                                <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 2px;">Allow at least
+                                    3 months for men and 4 months for women between whole blood donations.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Common Myths vs Facts -->
+                    <div style="margin-top: 35px; border-top: 1px solid var(--border-color); padding-top: 25px;">
+                        <h3
+                            style="font-size: 18px; font-weight: 800; color: var(--text-dark); margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fa-solid fa-lightbulb" style="color: #eab308;"></i> Blood Donation: Common Myths
+                            vs Medical Facts
+                        </h3>
+
+                        <div class="myths-grid">
+                            <div class="myth-card">
+                                <div class="myth-title"><i class="fa-solid fa-xmark"></i> Myth: Donating blood makes you
+                                    physically weak.</div>
+                                <div class="fact-title"><i class="fa-solid fa-check"></i> Medical Fact:</div>
+                                <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">The body
+                                    replenishes donated fluid volume within 24–48 hours and produces new red blood cells
+                                    within weeks.</p>
+                            </div>
+
+                            <div class="myth-card">
+                                <div class="myth-title"><i class="fa-solid fa-xmark"></i> Myth: It takes a lot of time
+                                    and hurts.</div>
+                                <div class="fact-title"><i class="fa-solid fa-check"></i> Medical Fact:</div>
+                                <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 3px;">The actual
+                                    blood draw takes only 8–10 minutes. You only feel a brief pinch when the sterile
+                                    needle is inserted.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Stories & Real Impact Section -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-star"></i> Real Impact</span>
+                    <h2 class="section-title">Lives Saved Through LIFE DROP</h2>
+                    <p class="section-desc">
+                        Read verified real stories from patients, attendants, and voluntary lifesavers across Karnataka.
+                    </p>
+                </div>
+
+                <div class="steps-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="step-card" style="text-align: left;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div
+                                style="width: 44px; height: 44px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">
+                                RJ
+                            </div>
+                            <div>
+                                <h4 style="font-size: 15px; margin: 0; color: var(--text-dark);">Ramesh Joshi</h4>
+                                <span style="font-size: 12px; color: var(--text-muted);"><i
+                                        class="fa-solid fa-location-dot"></i> Belagavi &bull; B+ Blood</span>
+                            </div>
+                        </div>
+                        <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; font-style: italic;">
+                            "My father was admitted for urgent cardiac surgery at KLES Hospital. We needed 2 units of B+
+                            blood immediately. Through LIFE DROP, two voluntary donors responded within 18 minutes."
+                        </p>
+                        <div style="margin-top: 14px; font-size: 12px; font-weight: 700; color: #10b981;">
+                            <i class="fa-solid fa-circle-check"></i> Verified Transfusion Completed
+                        </div>
+                    </div>
+
+                    <div class="step-card" style="text-align: left;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div
+                                style="width: 44px; height: 44px; border-radius: 50%; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">
+                                AV
+                            </div>
+                            <div>
+                                <h4 style="font-size: 15px; margin: 0; color: var(--text-dark);">Anita Verma</h4>
+                                <span style="font-size: 12px; color: var(--text-muted);"><i
+                                        class="fa-solid fa-location-dot"></i> Belagavi &bull; O- Blood</span>
+                            </div>
+                        </div>
+                        <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; font-style: italic;">
+                            "O- is extremely rare in our region. We posted a high-priority emergency broadcast on LIFE
+                            DROP. The field coordination team notified an active donor who arrived promptly at Civil
+                            Hospital."
+                        </p>
+                        <div style="margin-top: 14px; font-size: 12px; font-weight: 700; color: #10b981;">
+                            <i class="fa-solid fa-circle-check"></i> Emergency Procured
+                        </div>
+                    </div>
+
+                    <div class="step-card" style="text-align: left;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <div
+                                style="width: 44px; height: 44px; border-radius: 50%; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800;">
+                                SN
+                            </div>
+                            <div>
+                                <h4 style="font-size: 15px; margin: 0; color: var(--text-dark);">Santosh Ningaraddi</h4>
+                                <span style="font-size: 12px; color: var(--text-muted);"><i
+                                        class="fa-solid fa-medal"></i> Voluntary Donor &bull; B+</span>
+                            </div>
+                        </div>
+                        <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; font-style: italic;">
+                            "I registered as a voluntary donor when the portal launched. Receiving a notification that
+                            my blood saved a life was the most rewarding feeling. Every healthy youth should register!"
+                        </p>
+                        <div style="margin-top: 14px; font-size: 12px; font-weight: 700; color: #7c3aed;">
+                            <i class="fa-solid fa-certificate"></i> Digital Donor ID: LD-DNR-001
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us & Contact Section -->
+        <section class="section" style="background: #f8fafc; padding: 60px 0;" id="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag"><i class="fa-solid fa-shield-heart"></i> About Our Mission</span>
+                    <h2 class="section-title">About LIFE DROP 2.0 & Contact</h2>
+                    <p class="section-desc">
+                        A non-profit digital health innovation committed to ensuring zero lives are lost due to delayed
+                        blood procurement.
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                    <!-- About Info Card -->
+                    <div class="panel-card">
+                        <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 14px;">
+                            <i class="fa-solid fa-hand-holding-medical" style="color: var(--primary);"></i> Our Core
+                            Mission
+                        </h3>
+                        <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px;">
+                            LIFE DROP bridges the critical time gap between patient trauma and donor arrival. By
+                            combining modern geolocation matching, strict medical compatibility validation, and hospital
+                            manager-worker hierarchy, we turn voluntary kindness into organized emergency rescue.
+                        </p>
+                        <div
+                            style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: var(--text-dark);">
+                            <div><i class="fa-solid fa-check" style="color: #10b981; margin-right: 8px;"></i> 100% Free
+                                & Voluntary community initiative</div>
+                            <div><i class="fa-solid fa-check" style="color: #10b981; margin-right: 8px;"></i> Data
+                                privacy protection for voluntary donors</div>
+                            <div><i class="fa-solid fa-check" style="color: #10b981; margin-right: 8px;"></i> Medically
+                                validated blood compatibility rules</div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Emergency Contact Box -->
+                    <div class="panel-card" style="border-left: 4px solid var(--primary);">
+                        <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 14px;">
+                            <i class="fa-solid fa-headset" style="color: #0284c7;"></i> 24x7 Emergency Contact
+                        </h3>
+                        <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">
+                            Have an immediate crisis, urgent blood requirement, or inquiry? Reach our central support
+                            desk anytime.
+                        </p>
+
+                        <div style="display: flex; flex-direction: column; gap: 14px;">
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div
+                                    style="width: 38px; height: 38px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                                    <i class="fa-solid fa-phone-volume"></i>
+                                </div>
+                                <div>
+                                    <span style="font-size: 12px; color: var(--text-muted);">Emergency Helpline:</span>
+                                    <div style="font-size: 17px; font-weight: 800; color: #dc2626;">+91 98450 12345 /
+                                        108</div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div
+                                    style="width: 38px; height: 38px; border-radius: 50%; background: #e0f2fe; color: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <span style="font-size: 12px; color: var(--text-muted);">Email Coordination:</span>
+                                    <div style="font-size: 14.5px; font-weight: 700; color: var(--text-dark);">
+                                        support@lifedrop.org</div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; align-items: center; gap: 12px;">
+                                <div
+                                    style="width: 38px; height: 38px; border-radius: 50%; background: #f3e8ff; color: #7c3aed; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span style="font-size: 12px; color: var(--text-muted);">Central Coordination
+                                        HQ:</span>
+                                    <div style="font-size: 13.5px; font-weight: 700; color: var(--text-dark);">Belagavi
+                                        District Blood Bank & Trauma Center, Karnataka</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead"
+                        style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer"
+                        style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="notif-drawer-body" id="notifDrawerBody">
+                <!-- Notifications loaded dynamically via JavaScript -->
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><i class="fa-solid fa-droplet" style="color: #ef4444;"></i> LIFE <span>DROP</span> 2.0</h3>
+                    <p>
+                        A dedicated digital blood finder platform committed to bridging the gap between donors and
+                        patients in critical need of life-saving blood.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="search.html">Smart Blood Match</a></li>
+                        <li><a href="register.html">Become a Donor</a></li>
+                        <li><a href="emergency.html">Emergency Request</a></li>
+                        <li><a href="login.html">Login Portal</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Staff Portals</h4>
+                    <ul>
+                        <li><a href="login.html?role=manager"><i class="fa-solid fa-user-tie"></i> Manager Portal</a>
+                        </li>
+                        <li><a href="login.html?role=worker"><i class="fa-solid fa-user-gear"></i> Worker Portal</a>
+                        </li>
+                        <li><a href="login.html?role=admin"><i class="fa-solid fa-shield"></i> Admin Master Control</a>
+                        </li>
+                        <li><a href="login.html?role=donor"><i class="fa-solid fa-heart"></i> Donor Portal & ID Card</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Emergency Help</h4>
+                    <div class="emergency-helpline-box">
+                        <p>24x7 Emergency Blood Line:</p>
+                        <div class="phone-number">
+                            <i class="fa-solid fa-phone-volume"></i> 108 / 104
+                        </div>
+                    </div>
+                    <p style="margin-top: 12px; font-size: 13px; color: #94a3b8;">
+                        Always call the national emergency medical services for immediate life-threatening situations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP 2.0 | Every Drop Counts ❤️. All Rights Reserved.</p>
+                <p>Designed with care for human life &bull; Next-Generation Healthcare Tech</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>

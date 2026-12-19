@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard | LIFE DROP</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> <span class="badge-v3">3.0</span></span>
+                    <span class="logo-subtitle">Manager Operations</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Find Blood</a>
+                <a href="emergency.html"><i class="fa-solid fa-truck-medical"></i> Emergency</a>
+                <a href="manager-dashboard.html" class="active"><i class="fa-solid fa-gauge-high"></i> Manager Panel</a>
+                
+                <!-- Language Selector -->
+                <div class="lang-picker-wrap">
+                    <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                    <select class="lang-picker-select" id="langSelect" title="Select Language">
+                        <option value="en">EN</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- Notification Bell Button -->
+                <button type="button" class="nav-notif-btn" id="navNotifBtn" title="View Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="navNotifBadge">3</span>
+                </button>
+
+                <!-- Dark / Light Theme Switcher -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <a href="#" id="mgrLogoutLink" style="color: #ef4444;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="dashboard-container">
+            
+            <!-- Security Demo Notice Banner -->
+            <div class="security-notice-banner">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div>
+                    <strong>Role-Based Access Control (RBAC) Active:</strong> You are logged into the <strong>Manager Portal</strong>. Workers cannot access this administrative interface. In production, this authorization is enforced by signed HTTP-only JWTs on an Express/Node or backend API.
+                </div>
+            </div>
+
+            <!-- Dashboard Top Header Card -->
+            <div class="dashboard-header">
+                <div class="dash-user-info">
+                    <div class="dash-avatar">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <div class="dash-meta">
+                        <h2 id="mgrDisplayName">Dr. Rajesh Varma</h2>
+                        <span class="dash-badge badge-manager"><i class="fa-solid fa-briefcase"></i> Hospital Blood Bank Manager</span>
+                        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                            <i class="fa-solid fa-hospital"></i> Belagavi District Blood Bank &bull; ID: <strong id="mgrIdDisplay">MGR101</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshData">
+                        <i class="fa-solid fa-rotate"></i> Refresh Data
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddWorkerModal">
+                        <i class="fa-solid fa-user-plus"></i> Add New Worker
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="mgrLogoutBtn" style="color: #ef4444; border-color: #fecaca;">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Metric Stats Cards -->
+            <div class="dash-stats-grid">
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-red">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="statTotalDonors">0</div>
+                        <div class="stat-card-label">Registered Donors</div>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-amber">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="statPendingRequests">0</div>
+                        <div class="stat-card-label">Active Emergency Requests</div>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-blue">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="statTotalWorkers">0</div>
+                        <div class="stat-card-label">Active Field Workers</div>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="statFulfilledRequests">0</div>
+                        <div class="stat-card-label">Fulfilled Requests</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="dash-nav-tabs">
+                <button type="button" class="dash-tab-btn active" data-tab="tab-requests">
+                    <i class="fa-solid fa-truck-medical"></i> Emergency Blood Requests
+                </button>
+                <button type="button" class="dash-tab-btn" data-tab="tab-donors">
+                    <i class="fa-solid fa-hand-holding-heart"></i> Blood Donors Directory
+                </button>
+                <button type="button" class="dash-tab-btn" data-tab="tab-workers">
+                    <i class="fa-solid fa-users-gear"></i> Manage Workers
+                </button>
+                <button type="button" class="dash-tab-btn" data-tab="tab-stock">
+                    <i class="fa-solid fa-chart-pie"></i> Blood Group Stock
+                </button>
+            </div>
+
+            <!-- PANEL 1: EMERGENCY REQUESTS -->
+            <div class="dash-panel active" id="tab-requests">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-truck-medical"></i>
+                            <span>Emergency Blood Requests Oversight</span>
+                        </div>
+                        <div style="font-size: 13px; color: var(--text-muted);">
+                            Review, approve, or reject live blood requests
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="managerRequestsTable">
+                            <thead>
+                                <tr>
+                                    <th>Patient Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Hospital & City</th>
+                                    <th>Units</th>
+                                    <th>Urgency</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managerRequestsBody">
+                                <!-- Rendered dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: DONORS DIRECTORY -->
+            <div class="dash-panel" id="tab-donors">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                            <span>Registered Donors Database</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="mgrDonorSearchInput" placeholder="Filter by name or city..." 
+                                   style="padding: 8px 12px; font-size: 13px; border: 1px solid var(--border-color); border-radius: 6px; outline: none;">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="managerDonorsTable">
+                            <thead>
+                                <tr>
+                                    <th>Donor Name</th>
+                                    <th>Blood</th>
+                                    <th>Age</th>
+                                    <th>Location</th>
+                                    <th>Mobile Contact</th>
+                                    <th>Status</th>
+                                    <th>Connect</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managerDonorsBody">
+                                <!-- Rendered dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: MANAGE WORKERS -->
+            <div class="dash-panel" id="tab-workers">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-users-gear"></i>
+                            <span>Field Worker Accounts</span>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnOpenAddWorkerModal2">
+                            <i class="fa-solid fa-plus"></i> Add New Field Worker
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Worker ID</th>
+                                    <th>Worker Name</th>
+                                    <th>Phone</th>
+                                    <th>Assigned Zone</th>
+                                    <th>Account Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="managerWorkersBody">
+                                <!-- Rendered dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: BLOOD STOCK & AVAILABILITY -->
+            <div class="dash-panel" id="tab-stock">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>Live Blood Group Availability (Donor Capacity)</span>
+                        </div>
+                    </div>
+
+                    <div class="stock-grid" id="bloodStockGrid">
+                        <!-- Rendered dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal: Add New Field Worker -->
+    <div class="modal-overlay" id="addWorkerModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeAddWorkerModal"><i class="fa-solid fa-xmark"></i></button>
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);">
+                    <i class="fa-solid fa-user-plus" style="color: var(--primary);"></i> Add Field Worker Account
+                </h3>
+                <p style="color: var(--text-muted); font-size: 13.5px;">Auto-generates unique Worker ID and secure temporary password</p>
+            </div>
+
+            <form id="addWorkerForm">
+                <div class="form-group">
+                    <label for="newWorkerId"><i class="fa-solid fa-id-badge"></i> Auto-Generated Worker ID</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-id-badge input-icon"></i>
+                        <input type="text" id="newWorkerId" readonly style="background: #f1f5f9; font-weight: 700; color: #0284c7; cursor: not-allowed;" placeholder="Generating unique ID...">
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted);">Unique sequential ID generated automatically (Format: LD-WRK-XXX).</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="newWorkerName"><i class="fa-solid fa-user"></i> Full Name</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="newWorkerName" placeholder="Enter worker's full name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newWorkerPhone"><i class="fa-solid fa-phone"></i> Mobile Phone</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-phone input-icon"></i>
+                        <input type="tel" id="newWorkerPhone" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="newWorkerZone"><i class="fa-solid fa-location-dot"></i> Assigned Zone / Hospitals</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-location-dot input-icon"></i>
+                        <input type="text" id="newWorkerZone" placeholder="e.g. Belagavi South & Civil Hospital" required>
+                    </div>
+                </div>
+
+                <div style="background: #f8fafc; border: 1px dashed var(--border-color); border-radius: 8px; padding: 12px; font-size: 12px; color: #475569; margin-top: 4px;">
+                    <i class="fa-solid fa-lock" style="color: var(--primary);"></i> <strong>Security Policy:</strong> A one-time temporary password will be generated automatically and hashed securely. The worker will be required to change it upon first login.
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 14px;">
+                    <i class="fa-solid fa-user-plus"></i> Generate Account & Temporary Password
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Account Created One-Time Credentials Display -->
+    <div class="modal-overlay" id="workerCreatedModal">
+        <div class="modal-card">
+            <button type="button" class="modal-close" id="closeCreatedModal"><i class="fa-solid fa-xmark"></i></button>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 54px; height: 54px; border-radius: 50%; background: #ecfdf5; color: #10b981; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px;">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 style="font-size: 20px; font-weight: 800; color: var(--text-dark);">Worker Account Created!</h3>
+                <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 4px;">Share these temporary credentials with the staff member</p>
+            </div>
+
+            <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                    <span style="font-size: 13px; color: var(--text-muted);">Worker ID:</span>
+                    <strong style="color: #0284c7; font-family: monospace; font-size: 15px;" id="dispWorkerId">LD-WRK-003</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                    <span style="font-size: 13px; color: var(--text-muted);">Temporary Password:</span>
+                    <strong style="color: #b91c1c; font-family: monospace; font-size: 15px;" id="dispTempPass">LD@xxxxxx</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="font-size: 13px; color: var(--text-muted);">Assigned Zone:</span>
+                    <strong id="dispWorkerZone">Belagavi</strong>
+                </div>
+            </div>
+
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; font-size: 12px; color: #92400e; margin-bottom: 20px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Important:</strong> This temporary password will never be shown again. The worker must change it on their first login.
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="btnCopyWorkerCreds">
+                <i class="fa-solid fa-copy"></i> Copy Credentials to Clipboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP | Hospital Operations Portal &bull; Medical RBAC System</p>
+                <p>Security clearance: <strong>Manager Access</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead" style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer" style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="notif-drawer-body" id="notifDrawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+    <script>
+        // Check role security guard
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(sessionStorage.getItem("currentUser") || "null");
+            if (!user || (user.role !== "manager" && user.role !== "admin")) {
+                alert("Access Denied: You must be logged in as a Manager or Administrator to view this dashboard.");
+                window.location.href = "login.html";
+                return;
+            }
+            if (document.getElementById("mgrDisplayName")) {
+                document.getElementById("mgrDisplayName").textContent = user.name || "Manager";
+            }
+            if (document.getElementById("mgrIdDisplay")) {
+                document.getElementById("mgrIdDisplay").textContent = user.id || "MGR101";
+            }
+        });
+    </script>
+</body>
+</html>
+

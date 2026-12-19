@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Command Center | LIFE DROP 3.0</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> <span class="badge-v3">3.0</span></span>
+                    <span class="logo-subtitle">Donor Portal</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-house"></i> <span data-i18n="nav_home">Home</span></a>
+                <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="nav_find_blood">Find Blood</span></a>
+                <a href="emergency.html" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> <span data-i18n="nav_emergency">Emergency</span></a>
+                <a href="donor-dashboard.html" class="active"><i class="fa-solid fa-id-card"></i> <span>My Donor Card</span></a>
+                
+                <!-- Language Selector -->
+                <div class="lang-picker-wrap">
+                    <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                    <select class="lang-picker-select" id="langSelect" title="Select Language">
+                        <option value="en">EN</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- Universal Notification Bell -->
+                <button type="button" class="nav-notif-btn" id="navNotifBtn" title="View Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="navNotifBadge">3</span>
+                </button>
+
+                <!-- Dark / Light Theme Toggle -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <a href="#" id="donorLogoutBtn" style="color: #ef4444;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="max-width: 1100px; padding-top: 25px; padding-bottom: 60px;">
+            
+            <!-- Breadcrumb Navigation -->
+            <div class="breadcrumb-nav">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                <a href="login.html">Donor Portal</a>
+                <i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i>
+                <span class="current">Personal Command Center</span>
+            </div>
+
+            <!-- Donor Profile Hero Banner -->
+            <div class="donor-portal-hero">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 20px; position: relative; z-index: 1;">
+                    <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                        <div style="width: 75px; height: 75px; border-radius: 50%; background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); display: flex; align-items: center; justify-content: center; font-size: 32px; color: #ffffff; box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                                <h1 style="font-size: 26px; font-weight: 800; margin: 0;" id="donorPortalName">Amarnath V Tondihal</h1>
+                                <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700;">
+                                    <i class="fa-solid fa-circle-check"></i> Verified Voluntary Hero
+                                </span>
+                            </div>
+                            <div style="font-size: 13.5px; color: #cbd5e1; margin-top: 6px; display: flex; gap: 16px; flex-wrap: wrap;">
+                                <span><i class="fa-solid fa-id-badge" style="color: #f87171;"></i> Donor ID: <strong id="donorPortalId">LD-DNR-013</strong></span>
+                                <span><i class="fa-solid fa-droplet" style="color: #f87171;"></i> Blood Group: <strong id="donorPortalBlood" style="color: #fca5a5;">A+</strong></span>
+                                <span><i class="fa-solid fa-location-dot" style="color: #f87171;"></i> City: <strong id="donorPortalCity">Gadag</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnEditDonorProfile" style="background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); color: #ffffff;">
+                            <i class="fa-solid fa-user-pen"></i> Edit Profile
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnViewCertificate" style="background: #dc2626; border-color: #ef4444;">
+                            <i class="fa-solid fa-award"></i> Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Availability Toggle Bar -->
+                <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <i class="fa-solid fa-bell" style="color: #f87171; font-size: 18px;"></i>
+                        <div>
+                            <div style="font-weight: 700; font-size: 14px;">Emergency Donation Availability Status</div>
+                            <div style="font-size: 12px; color: #94a3b8;">When active, your profile appears in emergency Smart Match results for hospitals.</div>
+                        </div>
+                    </div>
+
+                    <label style="display: inline-flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(0, 0, 0, 0.25); padding: 6px 14px; border-radius: 25px; border: 1px solid rgba(255, 255, 255, 0.15);">
+                        <input type="checkbox" id="donorAvailabilitySwitch" checked style="width: 18px; height: 18px; accent-color: #10b981;">
+                        <span id="donorAvailabilityText" style="font-size: 13px; font-weight: 700; color: #34d399;">Active (Available to Donate)</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 4 Metrics Stats Grid -->
+            <div class="dash-stats-grid" style="margin-bottom: 30px;">
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-red">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div class="stat-card-data">
+                        <h3>Donations Completed</h3>
+                        <p class="stat-num" id="statCompletedDonations">1</p>
+                        <span class="stat-subtext" style="color: #10b981;"><i class="fa-solid fa-heart"></i> Active Contributor</span>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-emerald">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <div class="stat-card-data">
+                        <h3>Potential Lives Saved</h3>
+                        <p class="stat-num" id="statLivesSaved">3</p>
+                        <span class="stat-subtext">1 donation impacts 3 lives</span>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-blue">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="stat-card-data">
+                        <h3>Hero Honor Tier</h3>
+                        <p class="stat-num" style="font-size: 20px; font-weight: 800; color: #0284c7;">First Drop Hero</p>
+                        <span class="stat-subtext">Official certified badge</span>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-purple">
+                        <i class="fa-solid fa-hospital-user"></i>
+                    </div>
+                    <div class="stat-card-data">
+                        <h3>Designated Zone</h3>
+                        <p class="stat-num" style="font-size: 20px;" id="statDistrict">Gadag</p>
+                        <span class="stat-subtext">Karnataka Blood Network</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Layout: Digital ID Card & Nearby Urgent Requests -->
+            <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; margin-bottom: 35px;">
+                
+                <!-- Digital Holographic Donor ID Card -->
+                <div class="dashboard-section" style="padding: 24px; border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <div class="section-title-wrap" style="margin-bottom: 16px;">
+                        <h3 style="font-size: 18px; font-weight: 800;"><i class="fa-solid fa-id-card" style="color: var(--primary);"></i> Digital Donor ID Pass</h3>
+                    </div>
+
+                    <div class="holographic-donor-card" style="margin-bottom: 18px;">
+                        <div class="card-chip-bar">
+                            <span class="card-brand"><i class="fa-solid fa-droplet"></i> LIFE DROP 3.0</span>
+                            <span class="card-id-code" id="cardDonorIdDisplay">LD-DNR-013</span>
+                        </div>
+                        <div class="card-holder-name" id="cardHolderNameDisplay">Amarnath V Tondihal</div>
+                        <div class="card-footer-info">
+                            <div>
+                                <small>Blood Type</small>
+                                <strong id="cardHolderBloodDisplay">A+ Positive</strong>
+                            </div>
+                            <div>
+                                <small>Location</small>
+                                <strong id="cardHolderCityDisplay">Gadag</strong>
+                            </div>
+                            <div>
+                                <small>Verification</small>
+                                <strong style="color: #34d399;">Active • Hero</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button type="button" class="btn btn-secondary btn-block btn-sm" id="btnDownloadCard" onclick="window.print();">
+                            <i class="fa-solid fa-print"></i> Print ID Pass
+                        </button>
+                        <button type="button" class="btn btn-primary btn-block btn-sm" id="btnOpenCertDirect">
+                            <i class="fa-solid fa-certificate"></i> View Certificate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Urgent Blood Requests in District -->
+                <div class="dashboard-section" style="padding: 24px; border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <div class="section-title-wrap" style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+                        <h3 style="font-size: 18px; font-weight: 800;"><i class="fa-solid fa-tower-broadcast" style="color: #ef4444;"></i> Urgent Requests in Your Zone</h3>
+                        <span class="badge" style="background: #fef2f2; color: #dc2626; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 12px;">Live Broadcast</span>
+                    </div>
+
+                    <div id="donorUrgentRequestsList">
+                        <div class="request-card" style="margin-bottom: 10px;">
+                            <div class="req-blood">A+</div>
+                            <div class="req-info" style="flex: 1;">
+                                <h4>District Civil Hospital ICU • <span class="req-urgency">Critical</span></h4>
+                                <p><i class="fa-solid fa-location-dot"></i> Gadag District Hospital &bull; <strong>1 Unit(s) Needed</strong></p>
+                            </div>
+                            <a href="tel:108" class="btn btn-call-now btn-sm" style="font-size: 11px; padding: 6px 12px;">
+                                <i class="fa-solid fa-hand-holding-heart"></i> Respond
+                            </a>
+                        </div>
+
+                        <div class="request-card">
+                            <div class="req-blood">O-</div>
+                            <div class="req-info" style="flex: 1;">
+                                <h4>Maternity Emergency Ward • <span class="req-urgency">Urgent</span></h4>
+                                <p><i class="fa-solid fa-location-dot"></i> General Hospital &bull; <strong>2 Unit(s) Needed</strong></p>
+                            </div>
+                            <a href="tel:104" class="btn btn-call-now btn-sm" style="font-size: 11px; padding: 6px 12px;">
+                                <i class="fa-solid fa-hand-holding-heart"></i> Respond
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donor Milestone & Achievements Section -->
+            <div class="dashboard-section" style="padding: 24px; border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 30px;">
+                <div class="section-title-wrap" style="margin-bottom: 16px;">
+                    <h3 style="font-size: 18px; font-weight: 800;"><i class="fa-solid fa-medal" style="color: #f59e0b;"></i> Donor Honor Milestones & Badges</h3>
+                    <p style="font-size: 13px; color: var(--text-muted);">Honoring voluntary contributors who selflessly gift life to others.</p>
+                </div>
+
+                <div class="donor-milestone-grid">
+                    <div class="donor-milestone-card unlocked">
+                        <div class="milestone-icon" style="background: #fee2e2; color: #dc2626;">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 4px;">First Drop Hero</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Completed verified registration as a certified voluntary blood donor.</p>
+                        <span class="badge" style="background: #ecfdf5; color: #047857; font-size: 10.5px; font-weight: 700; margin-top: 8px; display: inline-block;">Unlocked</span>
+                    </div>
+
+                    <div class="donor-milestone-card unlocked">
+                        <div class="milestone-icon" style="background: #fef3c7; color: #b45309;">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 4px;">Bronze Lifesaver</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Completed initial emergency response transfusion requirement.</p>
+                        <span class="badge" style="background: #ecfdf5; color: #047857; font-size: 10.5px; font-weight: 700; margin-top: 8px; display: inline-block;">Active Milestone</span>
+                    </div>
+
+                    <div class="donor-milestone-card locked">
+                        <div class="milestone-icon" style="background: #f1f5f9; color: #64748b;">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 4px;">Silver Guardian</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">Reach 5 verified donations across Karnataka hospital network.</p>
+                        <span class="badge" style="background: #f1f5f9; color: #64748b; font-size: 10.5px; font-weight: 700; margin-top: 8px; display: inline-block;">Locked</span>
+                    </div>
+
+                    <div class="donor-milestone-card locked">
+                        <div class="milestone-icon" style="background: #f1f5f9; color: #64748b;">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h4 style="font-size: 15px; font-weight: 800; margin-bottom: 4px;">Golden Legend</h4>
+                        <p style="font-size: 12px; color: var(--text-muted);">10+ donations saving over 30 critical patient lives.</p>
+                        <span class="badge" style="background: #f1f5f9; color: #64748b; font-size: 10.5px; font-weight: 700; margin-top: 8px; display: inline-block;">Locked</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Approximate District Donor Map & Privacy Shield -->
+            <div class="density-map-card">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px;">
+                    <div>
+                        <h3 style="font-size: 18px; font-weight: 800;"><i class="fa-solid fa-map-location-dot" style="color: var(--primary);"></i> Approximate Regional Donor Density Monitor</h3>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">
+                            Privacy Shield Enabled: Approximate district clusters protecting residential privacy while enabling rapid hospital coordination.
+                        </p>
+                    </div>
+                    <span class="badge" style="background: #ecfdf5; color: #047857; font-weight: 700; padding: 4px 10px; border-radius: 12px; font-size: 11px;">
+                        <i class="fa-solid fa-shield-halved"></i> Zero Exact Address Storage
+                    </span>
+                </div>
+
+                <div class="density-map-grid">
+                    <div class="density-zone-pill">
+                        <div>
+                            <strong>Gadag District</strong>
+                            <div style="font-size: 11.5px; color: var(--text-muted);">Active Donors: 14</div>
+                        </div>
+                        <span class="donor-blood-tag" style="padding: 2px 7px; font-size: 11px;">A+, O+, B+</span>
+                    </div>
+
+                    <div class="density-zone-pill">
+                        <div>
+                            <strong>Belagavi North & South</strong>
+                            <div style="font-size: 11.5px; color: var(--text-muted);">Active Donors: 48</div>
+                        </div>
+                        <span class="donor-blood-tag" style="padding: 2px 7px; font-size: 11px;">All 8 Types</span>
+                    </div>
+
+                    <div class="density-zone-pill">
+                        <div>
+                            <strong>Dharwad / Hubli</strong>
+                            <div style="font-size: 11.5px; color: var(--text-muted);">Active Donors: 32</div>
+                        </div>
+                        <span class="donor-blood-tag" style="padding: 2px 7px; font-size: 11px;">A+, B+, O-</span>
+                    </div>
+
+                    <div class="density-zone-pill">
+                        <div>
+                            <strong>Bangalore Urban</strong>
+                            <div style="font-size: 11.5px; color: var(--text-muted);">Active Donors: 120+</div>
+                        </div>
+                        <span class="donor-blood-tag" style="padding: 2px 7px; font-size: 11px;">High Availability</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Certificate Modal -->
+    <div class="modal-overlay" id="donorCertModal">
+        <div class="modal-card" style="max-width: 650px;">
+            <button type="button" class="modal-close" id="closeDonorCertModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="certificate-sheet" id="printableCertSheet">
+                <div class="cert-gold-border">
+                    <div class="cert-header">
+                        <div class="cert-logo-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <h2>CERTIFICATE OF APPRECIATION</h2>
+                        <span class="cert-subtitle">PROUDLY PRESENTED BY LIFE DROP 3.0 NATIONAL BLOOD NETWORK</span>
+                    </div>
+                    <p class="cert-salutation">This official medical credential is presented in deep gratitude to:</p>
+                    <h1 class="cert-donor-name" id="certDonorName">Amarnath V Tondihal</h1>
+                    <p class="cert-body-text">
+                        For exemplary humanitarian service as a certified voluntary blood donor. Your noble commitment
+                        bridges critical medical emergencies and directly saves human lives.
+                    </p>
+                    <div class="cert-meta-row">
+                        <div class="cert-meta-col">
+                            <span class="cert-meta-label">Blood Group</span>
+                            <span class="cert-meta-val" id="certDonorBlood">A+</span>
+                        </div>
+                        <div class="cert-meta-col">
+                            <span class="cert-meta-label">Certified Donor ID</span>
+                            <span class="cert-meta-val" id="certDonorId">LD-DNR-013</span>
+                        </div>
+                        <div class="cert-meta-col">
+                            <span class="cert-meta-label">Issue Date</span>
+                            <span class="cert-meta-val" id="certDate">2026-11-02</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+                <button type="button" class="btn btn-primary btn-block" onclick="window.print();">
+                    <i class="fa-solid fa-print"></i> Print Official Certificate
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="modal-card" style="max-width: 480px;">
+            <button type="button" class="modal-close" id="closeEditProfileModal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-pen" style="color: var(--primary);"></i> Edit Donor Profile</h3>
+                <p style="font-size: 13px; color: var(--text-muted); margin-top: 3px;">Update your location and emergency contact info.</p>
+            </div>
+
+            <form id="editDonorProfileForm" style="margin-top: 16px;">
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="editDonorName"><i class="fa-solid fa-user"></i> Full Legal Name</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="editDonorName" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="editDonorCity"><i class="fa-solid fa-location-dot"></i> City / District</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-location-dot input-icon"></i>
+                        <input type="text" id="editDonorCity" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 14px;">
+                    <label for="editDonorPhone"><i class="fa-solid fa-phone"></i> Mobile Phone (10 digits)</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-phone input-icon"></i>
+                        <input type="tel" id="editDonorPhone" pattern="[6-9][0-9]{9}" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="padding: 11px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Profile Updates
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead" style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer" style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="notif-drawer-body" id="notifDrawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP 3.0 | Every Drop Counts. Every Life Matters. ❤️</p>
+                <p>Security clearance: <strong>Verified Voluntary Donor Access</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Hydrate donor dashboard with active session or default to Amarnath V Tondihal
+            let user = JSON.parse(sessionStorage.getItem("currentUser") || "null");
+            if (!user || user.role !== "donor") {
+                // If not logged in as donor, check if demo donor exists or pick Amarnath
+                const donors = JSON.parse(localStorage.getItem("donors") || "[]");
+                const found = donors.find(d => d.name && d.name.includes("Amarnath")) || donors[0];
+                if (found) {
+                    user = {
+                        id: found.id || "LD-DNR-013",
+                        name: found.name,
+                        blood: found.blood,
+                        city: found.city,
+                        phone: found.phone,
+                        role: "donor",
+                        status: found.status || "Available",
+                        available: found.available !== false
+                    };
+                }
+            }
+
+            if (user) {
+                if (document.getElementById("donorPortalName")) document.getElementById("donorPortalName").textContent = user.name;
+                if (document.getElementById("donorPortalId")) document.getElementById("donorPortalId").textContent = user.id || "LD-DNR-013";
+                if (document.getElementById("donorPortalBlood")) document.getElementById("donorPortalBlood").textContent = user.blood || "A+";
+                if (document.getElementById("donorPortalCity")) document.getElementById("donorPortalCity").textContent = user.city || "Gadag";
+                if (document.getElementById("statDistrict")) document.getElementById("statDistrict").textContent = user.city || "Gadag";
+
+                if (document.getElementById("cardDonorIdDisplay")) document.getElementById("cardDonorIdDisplay").textContent = user.id || "LD-DNR-013";
+                if (document.getElementById("cardHolderNameDisplay")) document.getElementById("cardHolderNameDisplay").textContent = user.name;
+                if (document.getElementById("cardHolderBloodDisplay")) document.getElementById("cardHolderBloodDisplay").textContent = (user.blood || "A+") + " Positive";
+                if (document.getElementById("cardHolderCityDisplay")) document.getElementById("cardHolderCityDisplay").textContent = user.city || "Gadag";
+
+                if (document.getElementById("certDonorName")) document.getElementById("certDonorName").textContent = user.name;
+                if (document.getElementById("certDonorBlood")) document.getElementById("certDonorBlood").textContent = user.blood || "A+";
+                if (document.getElementById("certDonorId")) document.getElementById("certDonorId").textContent = user.id || "LD-DNR-013";
+
+                // Setup edit form initial values
+                if (document.getElementById("editDonorName")) document.getElementById("editDonorName").value = user.name || "";
+                if (document.getElementById("editDonorCity")) document.getElementById("editDonorCity").value = user.city || "";
+                if (document.getElementById("editDonorPhone")) document.getElementById("editDonorPhone").value = user.phone || "";
+
+                // Availability switch state
+                const availSwitch = document.getElementById("donorAvailabilitySwitch");
+                const availText = document.getElementById("donorAvailabilityText");
+                if (availSwitch) {
+                    availSwitch.checked = user.available !== false;
+                    availSwitch.addEventListener("change", async function () {
+                        const isAvail = this.checked;
+                        if (availText) {
+                            availText.textContent = isAvail ? "Active (Available to Donate)" : "Inactive (Temporarily Resting)";
+                            availText.style.color = isAvail ? "#34d399" : "#fca5a5";
+                        }
+                        if (typeof apiUpdateDonorStatus === "function") {
+                            await apiUpdateDonorStatus(user.id, isAvail ? "Available" : "Unavailable", isAvail);
+                        }
+                    });
+                }
+            }
+
+            // Edit Profile Modal handlers
+            const editModal = document.getElementById("editProfileModal");
+            const btnOpenEdit = document.getElementById("btnEditDonorProfile");
+            const btnCloseEdit = document.getElementById("closeEditProfileModal");
+            const editForm = document.getElementById("editDonorProfileForm");
+
+            if (btnOpenEdit && editModal) btnOpenEdit.addEventListener("click", () => editModal.classList.add("open"));
+            if (btnCloseEdit && editModal) btnCloseEdit.addEventListener("click", () => editModal.classList.remove("open"));
+
+            if (editForm) {
+                editForm.addEventListener("submit", async function (e) {
+                    e.preventDefault();
+                    const newName = document.getElementById("editDonorName").value.trim();
+                    const newCity = document.getElementById("editDonorCity").value.trim();
+                    const newPhone = document.getElementById("editDonorPhone").value.trim();
+
+                    if (user && user.id) {
+                        const payload = {
+                            id: user.id,
+                            name: newName,
+                            city: newCity,
+                            phone: newPhone,
+                            blood: user.blood
+                        };
+                        if (typeof apiRegisterDonor === "function") {
+                            await apiRegisterDonor(payload);
+                        }
+                        user.name = newName;
+                        user.city = newCity;
+                        user.phone = newPhone;
+                        sessionStorage.setItem("currentUser", JSON.stringify(user));
+                        alert("Profile details updated successfully across all LIFE DROP 3.0 records!");
+                        window.location.reload();
+                    }
+                });
+            }
+
+            // Certificate Modal handlers
+            const certModal = document.getElementById("donorCertModal");
+            const btnOpenCert = document.getElementById("btnViewCertificate");
+            const btnOpenCertDirect = document.getElementById("btnOpenCertDirect");
+            const btnCloseCert = document.getElementById("closeDonorCertModal");
+
+            if (btnOpenCert && certModal) btnOpenCert.addEventListener("click", () => certModal.classList.add("open"));
+            if (btnOpenCertDirect && certModal) btnOpenCertDirect.addEventListener("click", () => certModal.classList.add("open"));
+            if (btnCloseCert && certModal) btnCloseCert.addEventListener("click", () => certModal.classList.remove("open"));
+
+            // Sign out handler
+            const logoutBtn = document.getElementById("donorLogoutBtn");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    sessionStorage.removeItem("currentUser");
+                    window.location.href = "login.html";
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

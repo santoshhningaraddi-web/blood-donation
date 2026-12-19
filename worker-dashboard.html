@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker Dashboard | LIFE DROP</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> <span class="badge-v3">3.0</span></span>
+                    <span class="logo-subtitle">Field Worker Portal</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Find Donors</a>
+                <a href="emergency.html"><i class="fa-solid fa-truck-medical"></i> Emergency</a>
+                <a href="worker-dashboard.html" class="active"><i class="fa-solid fa-gauge-high"></i> Worker Panel</a>
+
+                <!-- Language Selector -->
+                <div class="lang-picker-wrap">
+                    <i class="fa-solid fa-globe" style="color: var(--primary);"></i>
+                    <select class="lang-picker-select" id="langSelect" title="Select Language">
+                        <option value="en">EN</option>
+                        <option value="kn">ಕನ್ನಡ</option>
+                    </select>
+                </div>
+
+                <!-- Notification Bell Button -->
+                <button type="button" class="nav-notif-btn" id="navNotifBtn" title="View Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notif-badge" id="navNotifBadge">3</span>
+                </button>
+
+                <!-- Dark / Light Theme Switcher -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <a href="#" id="workerLogoutLink" style="color: #ef4444;"><i
+                        class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="dashboard-container">
+
+            <!-- Security Demo Notice Banner -->
+            <div class="security-notice-banner" style="background: #f0f9ff; border-color: #bae6fd; color: #0369a1;">
+                <i class="fa-solid fa-shield-halved" style="color: #0284c7;"></i>
+                <div>
+                    <strong>Worker Role Active:</strong> You are authenticated as a <strong>Field Worker</strong>. You
+                    have permissions to view assigned requests, look up donor contact info, and update request statuses.
+                    Administrative settings are restricted to Managers and Admins.
+                </div>
+            </div>
+
+            <!-- Dashboard Top Header Card -->
+            <div class="dashboard-header">
+                <div class="dash-user-info">
+                    <div class="dash-avatar worker">
+                        <i class="fa-solid fa-user-gear"></i>
+                    </div>
+                    <div class="dash-meta">
+                        <h2 id="workerDisplayName">Anil Kumar</h2>
+                        <span class="dash-badge badge-worker"><i class="fa-solid fa-truck-medical"></i> Field
+                            Coordinator</span>
+                        <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+                            <i class="fa-solid fa-map-pin"></i> <span id="workerZoneDisplay">Belagavi North & City
+                                Hospitals</span> &bull; Work ID: <strong id="workerIdDisplay">WRK201</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dash-actions">
+                    <!-- Duty Status Toggle -->
+                    <div class="duty-toggle-wrap">
+                        <div class="duty-status-indicator" id="dutyIndicator"></div>
+                        <span style="font-size: 13px; font-weight: 700; color: var(--text-dark);" id="dutyText">ON
+                            DUTY</span>
+                        <button type="button" class="btn btn-secondary btn-sm" id="btnToggleDuty"
+                            style="padding: 4px 10px; font-size: 11px;">
+                            Toggle Duty
+                        </button>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary btn-sm" id="workerLogoutBtn"
+                        style="color: #ef4444; border-color: #fecaca;">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Metric Stats Cards -->
+            <div class="dash-stats-grid">
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-red">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="workerActiveCount">0</div>
+                        <div class="stat-card-label">Active Requests</div>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-blue">
+                        <i class="fa-solid fa-spinner"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="workerProgressCount">0</div>
+                        <div class="stat-card-label">In-Progress Tasks</div>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="workerFulfilledCount">0</div>
+                        <div class="stat-card-label">Fulfilled Deliveries</div>
+                    </div>
+                </div>
+
+                <div class="dash-stat-card">
+                    <div class="stat-card-icon icon-purple">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <div class="stat-card-val" id="workerNearbyDonorsCount">0</div>
+                        <div class="stat-card-label">Available Donors</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="dash-nav-tabs">
+                <button type="button" class="dash-tab-btn active" data-tab="tab-assigned">
+                    <i class="fa-solid fa-list-check"></i> Emergency Tasks & Requests
+                </button>
+                <button type="button" class="dash-tab-btn" data-tab="tab-donor-lookup">
+                    <i class="fa-solid fa-magnifying-glass"></i> Donor Contact & Matching
+                </button>
+                <button type="button" class="dash-tab-btn" data-tab="tab-worker-profile">
+                    <i class="fa-solid fa-id-card"></i> My Work Profile
+                </button>
+            </div>
+
+            <!-- PANEL 1: ASSIGNED & EMERGENCY REQUESTS -->
+            <div class="dash-panel active" id="tab-assigned">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-truck-medical"></i>
+                            <span>Assigned Field Requests & Status Management</span>
+                        </div>
+                        <div style="font-size: 13px; color: var(--text-muted);">
+                            Update progress as you coordinate blood donors and hospital delivery
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table" id="workerRequestsTable">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Blood</th>
+                                    <th>Hospital & City</th>
+                                    <th>Units</th>
+                                    <th>Contact Attendant</th>
+                                    <th>Current Status</th>
+                                    <th>Update Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="workerRequestsBody">
+                                <!-- Rendered dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: DONOR INFORMATION FOR REQUESTS -->
+            <div class="dash-panel" id="tab-donor-lookup">
+                <div class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-address-book"></i>
+                            <span>Find Donors for Assigned Emergency</span>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="workerBloodFilter"
+                                style="padding: 8px 12px; font-size: 13px; border: 1px solid var(--border-color); border-radius: 6px;">
+                                <option value="">All Blood Types</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Donor Name</th>
+                                    <th>Blood Group</th>
+                                    <th>Location</th>
+                                    <th>Mobile</th>
+                                    <th>Availability</th>
+                                    <th>Direct Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="workerDonorsBody">
+                                <!-- Rendered dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: UPDATE WORK PROFILE -->
+            <div class="dash-panel" id="tab-worker-profile">
+                <div class="panel-card" style="max-width: 650px;">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fa-solid fa-user-pen"></i>
+                            <span>Update Field Profile</span>
+                        </div>
+                    </div>
+
+                    <form id="workerProfileForm">
+                        <div class="form-group">
+                            <label for="profWorkerId"><i class="fa-solid fa-id-badge"></i> Work ID (Read Only)</label>
+                            <input type="text" id="profWorkerId" value="WRK201" readonly
+                                style="background: #f1f5f9; cursor: not-allowed;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="profWorkerName"><i class="fa-solid fa-user"></i> Full Name</label>
+                            <input type="text" id="profWorkerName" value="Anil Kumar" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profWorkerPhone"><i class="fa-solid fa-phone"></i> Contact Mobile</label>
+                                <input type="tel" id="profWorkerPhone" value="9765432190" pattern="[6-9][0-9]{9}"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="profWorkerZone"><i class="fa-solid fa-location-dot"></i> Assigned Field
+                                    Zone</label>
+                                <input type="text" id="profWorkerZone" value="Belagavi North & City Hospitals" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Profile Changes
+                        </button>
+                    </form>
+
+                    <div id="workerProfileMsg" class="message-box" style="margin-top: 15px;"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP | Hospital Operations Portal &bull; Medical RBAC System</p>
+                <p>Security clearance: <strong>Worker Access</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Universal Notification Center Drawer Overlay -->
+    <div class="notif-drawer-overlay" id="notifDrawerOverlay">
+        <aside class="notif-drawer" id="notifDrawer">
+            <div class="notif-drawer-header">
+                <h3><i class="fa-solid fa-bell" style="color: var(--primary);"></i> Live Alert Center</h3>
+                <div class="notif-drawer-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btnMarkAllNotifsRead" style="font-size: 11px; padding: 4px 8px;">
+                        Mark Read
+                    </button>
+                    <button type="button" class="modal-close" id="btnCloseNotifDrawer" style="position: static; width: 30px; height: 30px;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="notif-drawer-body" id="notifDrawerBody"></div>
+        </aside>
+    </div>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+    <script>
+        // Check role security guard
+        document.addEventListener("DOMContentLoaded", function () {
+            const user = JSON.parse(sessionStorage.getItem("currentUser") || "null");
+            if (!user || (user.role !== "worker" && user.role !== "admin")) {
+                alert("Access Denied: You must be logged in as a Field Worker or Administrator to view this dashboard.");
+                window.location.href = "login.html";
+                return;
+            }
+            if (document.getElementById("workerDisplayName")) {
+                document.getElementById("workerDisplayName").textContent = user.name || "Worker";
+            }
+            if (document.getElementById("workerIdDisplay")) {
+                document.getElementById("workerIdDisplay").textContent = user.id || "WRK201";
+            }
+            if (document.getElementById("workerZoneDisplay") && user.zone) {
+                document.getElementById("workerZoneDisplay").textContent = user.zone;
+            }
+        });
+    </script>
+</body>
+
+</html>

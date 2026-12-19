@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | LIFE DROP 2.0</title>
+
+    <!-- Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Header & Navigation Bar -->
+    <header>
+        <div class="nav-wrapper">
+            <a href="index.html" class="logo">
+                <div class="logo-icon-wrap">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">LIFE <span>DROP</span> 2.0</span>
+                    <span class="logo-subtitle">Blood Donor Network</span>
+                </div>
+            </a>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav>
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="search.html"><i class="fa-solid fa-magnifying-glass"></i> Find Blood</a>
+                <a href="register.html"><i class="fa-solid fa-hand-holding-heart"></i> Become a Donor</a>
+                <a href="emergency.html" class="nav-emergency"><i class="fa-solid fa-truck-medical"></i> Emergency Request</a>
+                <a href="login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+
+                <!-- Theme Switcher -->
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container error-404-wrap">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 36px; margin-bottom: 20px; animation: pulse 2s infinite;">
+                <i class="fa-solid fa-heart-crack"></i>
+            </div>
+
+            <div class="error-404-num">404</div>
+
+            <h1 style="font-size: 26px; font-weight: 800; color: var(--text-dark); margin: 15px 0 10px;">
+                Page Not Found or Relocated
+            </h1>
+
+            <p style="font-size: 16px; color: var(--text-muted); max-width: 520px; margin-bottom: 30px; line-height: 1.6;">
+                The medical page you are looking for might have been moved or is temporarily unavailable. Return to the lifesaver portal to continue.
+            </p>
+
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;">
+                <a href="index.html" class="btn btn-primary" style="padding: 12px 24px;">
+                    <i class="fa-solid fa-house"></i> Return to Homepage
+                </a>
+                <a href="search.html" class="btn btn-secondary" style="padding: 12px 24px;">
+                    <i class="fa-solid fa-magnifying-glass"></i> Find Blood Donors
+                </a>
+                <a href="emergency.html" class="btn btn-emergency" style="padding: 12px 24px;">
+                    <i class="fa-solid fa-truck-medical"></i> Emergency Request
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3><i class="fa-solid fa-droplet" style="color: #ef4444;"></i> LIFE <span>DROP</span> 2.0</h3>
+                    <p>
+                        A dedicated digital blood finder platform committed to bridging the gap between donors and patients in critical need of life-saving blood.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="search.html">Smart Blood Match</a></li>
+                        <li><a href="register.html">Become a Donor</a></li>
+                        <li><a href="emergency.html">Emergency Request</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>24x7 Ambulance</h4>
+                    <ul>
+                        <li><a href="tel:108">Dial 108 (India)</a></li>
+                        <li><a href="tel:104">Dial 104 (Health Help)</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Emergency Help</h4>
+                    <div class="emergency-helpline-box">
+                        <p>24x7 Emergency Blood Line:</p>
+                        <div class="phone-number">
+                            <i class="fa-solid fa-phone-volume"></i> 108 / 104
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 LIFE DROP 2.0 | Every Drop Counts ❤️. All Rights Reserved.</p>
+                <p>Designed with care for human life</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
+
